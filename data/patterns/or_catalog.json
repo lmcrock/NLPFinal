@@ -1,0 +1,284 @@
+{
+ "issues": {
+  "backorder": {
+   "name": "Back order / stock-out"
+  },
+  "bioburden": {
+   "name": "Bioburden / contamination"
+  },
+  "delay": {
+   "name": "Delay / turnover"
+  },
+  "dull": {
+   "name": "Dull"
+  },
+  "expired": {
+   "name": "Expired"
+  },
+  "fray": {
+   "name": "Fray / break"
+  },
+  "hard_to_use": {
+   "name": "Hard to use"
+  },
+  "jam": {
+   "name": "Jam"
+  },
+  "leak": {
+   "name": "Leak"
+  },
+  "loose": {
+   "name": "Loose / slipping"
+  },
+  "malfunction": {
+   "name": "Malfunction / error"
+  },
+  "misfire": {
+   "name": "Misfire"
+  },
+  "missing_item": {
+   "name": "Missing item"
+  },
+  "overheat": {
+   "name": "Overheating"
+  },
+  "tear": {
+   "name": "Tear / rip"
+  },
+  "wet_pack": {
+   "name": "Wet pack"
+  }
+ },
+ "items": {
+  "adson_forceps": {
+   "label": "INSTRUMENT",
+   "name": "Adson forceps"
+  },
+  "allis_clamp": {
+   "label": "INSTRUMENT",
+   "name": "Allis clamp"
+  },
+  "babcock_clamp": {
+   "label": "INSTRUMENT",
+   "name": "Babcock clamp"
+  },
+  "balfour_retractor": {
+   "label": "INSTRUMENT",
+   "name": "Balfour retractor"
+  },
+  "bone_wax": {
+   "label": "SUPPLY",
+   "name": "Bone wax"
+  },
+  "c_arm": {
+   "label": "EQUIPMENT",
+   "name": "C-arm"
+  },
+  "camera_tower": {
+   "label": "EQUIPMENT",
+   "name": "Camera tower"
+  },
+  "clip_applier": {
+   "label": "INSTRUMENT",
+   "name": "Clip applier"
+  },
+  "deaver_retractor": {
+   "label": "INSTRUMENT",
+   "name": "Deaver retractor"
+  },
+  "debakey_forceps": {
+   "label": "INSTRUMENT",
+   "name": "DeBakey forceps"
+  },
+  "drape": {
+   "label": "SUPPLY",
+   "name": "Drape"
+  },
+  "esu_generator": {
+   "label": "EQUIPMENT",
+   "name": "ESU generator"
+  },
+  "esu_pencil": {
+   "label": "INSTRUMENT",
+   "name": "Bovie / ESU pencil"
+  },
+  "foley": {
+   "label": "SUPPLY",
+   "name": "Foley catheter"
+  },
+  "gloves": {
+   "label": "SUPPLY",
+   "name": "Surgical gloves"
+  },
+  "gown": {
+   "label": "SUPPLY",
+   "name": "Surgical gown"
+  },
+  "grounding_pad": {
+   "label": "SUPPLY",
+   "name": "Grounding pad"
+  },
+  "headlight": {
+   "label": "EQUIPMENT",
+   "name": "Headlight"
+  },
+  "hemostat": {
+   "label": "INSTRUMENT",
+   "name": "Hemostat"
+  },
+  "hemostatic_agent": {
+   "label": "SUPPLY",
+   "name": "Hemostatic agent"
+  },
+  "instrument_tray": {
+   "label": "EQUIPMENT",
+   "name": "Instrument tray / set"
+  },
+  "insufflator": {
+   "label": "EQUIPMENT",
+   "name": "Insufflator"
+  },
+  "kelly_clamp": {
+   "label": "INSTRUMENT",
+   "name": "Kelly clamp"
+  },
+  "lap_grasper": {
+   "label": "INSTRUMENT",
+   "name": "Laparoscopic grasper"
+  },
+  "lap_sponge": {
+   "label": "SUPPLY",
+   "name": "Lap sponge"
+  },
+  "light_source": {
+   "label": "EQUIPMENT",
+   "name": "Light source"
+  },
+  "mayo_scissors": {
+   "label": "INSTRUMENT",
+   "name": "Mayo scissors"
+  },
+  "mesh": {
+   "label": "SUPPLY",
+   "name": "Surgical mesh"
+  },
+  "metzenbaum_scissors": {
+   "label": "INSTRUMENT",
+   "name": "Metzenbaum scissors"
+  },
+  "microscope": {
+   "label": "EQUIPMENT",
+   "name": "Surgical microscope"
+  },
+  "monitor": {
+   "label": "EQUIPMENT",
+   "name": "Monitor"
+  },
+  "needle_driver": {
+   "label": "INSTRUMENT",
+   "name": "Needle driver"
+  },
+  "or_table": {
+   "label": "EQUIPMENT",
+   "name": "OR table"
+  },
+  "richardson_retractor": {
+   "label": "INSTRUMENT",
+   "name": "Richardson retractor"
+  },
+  "scalpel": {
+   "label": "INSTRUMENT",
+   "name": "Scalpel / blade"
+  },
+  "sharps_container": {
+   "label": "SUPPLY",
+   "name": "Sharps container"
+  },
+  "skin_prep": {
+   "label": "SUPPLY",
+   "name": "Skin prep applicator"
+  },
+  "specimen_bag": {
+   "label": "SUPPLY",
+   "name": "Specimen bag"
+  },
+  "staple_cartridge": {
+   "label": "SUPPLY",
+   "name": "Staple cartridge / reload"
+  },
+  "stapler": {
+   "label": "INSTRUMENT",
+   "name": "Surgical stapler"
+  },
+  "sterilizer": {
+   "label": "EQUIPMENT",
+   "name": "Sterilizer / autoclave"
+  },
+  "suction_canister": {
+   "label": "EQUIPMENT",
+   "name": "Suction canister"
+  },
+  "surgical_robot": {
+   "label": "EQUIPMENT",
+   "name": "Surgical robot"
+  },
+  "suture": {
+   "label": "SUPPLY",
+   "name": "Suture"
+  },
+  "tourniquet": {
+   "label": "EQUIPMENT",
+   "name": "Tourniquet"
+  },
+  "trocar": {
+   "label": "INSTRUMENT",
+   "name": "Trocar"
+  },
+  "warming_blanket": {
+   "label": "EQUIPMENT",
+   "name": "Warming blanket"
+  },
+  "weitlaner_retractor": {
+   "label": "INSTRUMENT",
+   "name": "Weitlaner retractor"
+  },
+  "yankauer": {
+   "label": "INSTRUMENT",
+   "name": "Yankauer suction"
+  }
+ },
+ "manufacturers": {
+  "aldermoor": {
+   "is_fictional": true,
+   "name": "Aldermoor Healthcare"
+  },
+  "bluepeak": {
+   "is_fictional": true,
+   "name": "Bluepeak Supply Co."
+  },
+  "corvane": {
+   "is_fictional": true,
+   "name": "Corvane Medical"
+  },
+  "halvorsen": {
+   "is_fictional": true,
+   "name": "Halvorsen Instruments"
+  },
+  "kestrel": {
+   "is_fictional": true,
+   "name": "Kestrel MedTech"
+  },
+  "northbeam": {
+   "is_fictional": true,
+   "name": "Northbeam Surgical"
+  },
+  "quillfield": {
+   "is_fictional": true,
+   "name": "Quillfield Labs"
+  },
+  "tidewell": {
+   "is_fictional": true,
+   "name": "Tidewell Devices"
+  }
+ }
+}

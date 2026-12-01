@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources — OR Insight</title>
+  <meta name="description" content="Documentation, references, data and ethics notes, and the agent team behind OR Insight.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5cad'/%3E%3Cpath d='M9 16h14M16 9v14' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { const t = localStorage.getItem("or-insight-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OR Insight home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5cad"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <span>OR Insight <small>Surgical Supply Feedback Analyzer</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#overview">Dashboard</a>
+        <a href="index.html#explorer">Comments</a>
+        <a href="index.html#live">Live analyzer</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+      </nav>
+      <div class="header-tools"><span class="badge synthetic">Synthetic data</span></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>Resources</h1>
+      <p class="muted">Project documentation, official references, how the two NLP modes differ, the data and ethics rules, and the Claude Code agent team that built OR Insight.</p>
+      <p><a class="btn primary" href="https://github.com/lmcrock/NLPFinal">GitHub repository: lmcrock/NLPFinal</a></p>
+    </section>
+
+    <div class="grid cols-2">
+      <section class="card" aria-labelledby="docs-t">
+        <h2 id="docs-t">Project documentation</h2>
+        <ul class="resource-list">
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/README.md">README</a> — overview, architecture, build / test / deploy.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/README.md">docs/README.md</a> — index of the research docs and key decisions.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/01-nltk.md">01 — What NLTK does best</a>: tokenizing, stopwords, VADER + OR lexicon, FreqDist, collocations.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/02-spacy.md">02 — What spaCy does best</a>: EntityRuler, noun chunks, lemmas, aspect ↔ opinion parsing, displaCy.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/03-dataset.md">03 — Dataset</a>: openFDA MAUDE and seeded synthetic feedback; ethics rules.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/04-netlify-architecture.md">04 — Netlify architecture</a>: build-time Python, static JSON, Pyodide live box.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/expert-roster.md">Expert roster</a> — the 9 roles, skills matrix and build order.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/agent-brains.md">Agent brains</a> — personas, models and knowledge folders.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/PLAN.md">PLAN.md</a> — task board and frozen JSON contract.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/BUILD-LOG.md">BUILD-LOG.md</a> — which agent did what, verification, retro.</li>
+          <li><a href="https://github.com/lmcrock/NLPFinal/blob/main/data/README.md">data/README.md</a> — datasets and the gold-set labeling protocol.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="refs-t">
+        <h2 id="refs-t">Official references</h2>
+        <ul class="resource-list">
+          <li><a href="https://www.nltk.org/">NLTK</a> — <a href="https://www.nltk.org/api/nltk.sentiment.vader.html">VADER</a>, <a href="https://www.nltk.org/howto/collocations.html">collocations how-to</a>, <a href="https://www.nltk.org/data.html">installing NLTK data</a>.</li>
+          <li><a href="https://spacy.io/">spaCy</a> — <a href="https://spacy.io/usage/rule-based-matching">rule-based matching &amp; EntityRuler</a>, <a href="https://spacy.io/usage/linguistic-features">linguistic features</a>, <a href="https://spacy.io/usage/visualizers">displaCy</a>, <a href="https://spacy.io/models/en">English models</a>.</li>
+          <li><a href="https://pyodide.org/">Pyodide</a> — <a href="https://pyodide.org/en/stable/usage/packages-in-pyodide.html">packages (NLTK 3.9.4; no spaCy)</a>, <a href="https://pyodide.org/en/stable/usage/webworker.html">Web Workers</a>.</li>
+          <li><a href="https://docs.netlify.com/">Netlify docs</a> — <a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/">netlify.toml</a>, <a href="https://docs.netlify.com/build/configure-builds/available-software-at-build-time/">build software</a>, <a href="https://docs.netlify.com/build/functions/overview/">Functions (JS/TS/Go only)</a>.</li>
+          <li><a href="https://open.fda.gov/apis/device/event/">openFDA device adverse events (MAUDE)</a> — <a href="https://open.fda.gov/apis/authentication/">API keys</a>, <a href="https://open.fda.gov/license/">license (CC0)</a>.</li>
+          <li><a href="https://www.chartjs.org/">Chart.js</a> (<a href="https://www.chartjs.org/docs/">documentation</a>) (site uses Chart.js 4.6.2 from a pinned jsDelivr URL).</li>
+          <li>Hutto, C.J. &amp; Gilbert, E. (2014). <a href="https://github.com/cjhutto/vaderSentiment">VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text</a>. ICWSM.</li>
+        </ul>
+      </section>
+
+      <section class="card span-2" aria-labelledby="modes-t">
+        <h2 id="modes-t">Build-time vs. live analysis</h2>
+        <div class="grid cols-2">
+          <div class="mode-banner build">
+            <span class="mode-tag build">Build-time</span>
+            <strong>Build-time analysis — spaCy + NLTK, pre-computed during the Netlify build</strong>
+            <span class="small">Python 3.12 on Netlify runs <code>pipeline/build_site_data.py</code>: spaCy <code>en_core_web_sm</code> with an EntityRuler before <code>ner</code>, the issue Matcher, noun chunks, lemmas, dependency aspect ↔ opinion pairs and displaCy; NLTK tokenizing, VADER + OR lexicon, FreqDist and collocations. Output: static JSON in <code>/data/</code>. Netlify Functions cannot run Python, so nothing runs per request.</span>
+          </div>
+          <div class="mode-banner live">
+            <span class="mode-tag live">Live</span>
+            <strong>Live in-browser analysis — NLTK via Pyodide; spaCy does not run in the browser, so entities use the spaCy-exported gazetteer</strong>
+            <span class="small">Pyodide 314.0.8 in a module Web Worker loads NLTK 3.9.4, the same <code>textnorm.py</code>, <code>live_analyzer.py</code>, OR lexicon and gazetteer as the build. No dependency parse or statistical NER live.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-2" aria-labelledby="team-t">
+        <h2 id="team-t">The agent team</h2>
+        <p class="small muted">OR Insight was planned and built with nine Claude Code agent definitions (<code>.claude/agents/</code>) that share 24 skills. Source: <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/agent-brains.md">docs/agent-brains.md</a>. Who actually performed each build task is recorded in <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/BUILD-LOG.md">BUILD-LOG.md</a>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Persona</th><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Model</th></tr></thead>
+            <tbody>
+              <tr><td>Harper</td><td><code>orchestrator</code></td><td>Plan, task assignment, JSON contract, merges to <code>main</code></td><td>opus</td></tr>
+              <tr><td>Quinn</td><td><code>meta-agent</code></td><td>Agent/skill definitions, process reviews, ethics consistency</td><td>opus</td></tr>
+              <tr><td>Lex</td><td><code>nltk-expert</code></td><td>Tokenizing, stopwords, VADER + OR lexicon, FreqDist, collocations, Pyodide analyzer logic</td><td>sonnet</td></tr>
+              <tr><td>Tessa</td><td><code>spacy-expert</code></td><td>EntityRuler gazetteer, entities, noun chunks, lemmas, aspect ↔ opinion parsing, displaCy</td><td>opus</td></tr>
+              <tr><td>Dex</td><td><code>data-engineer</code></td><td>MAUDE snapshot, synthetic feedback, unified schema, gold sample</td><td>sonnet</td></tr>
+              <tr><td>Juno</td><td><code>frontend-engineer</code></td><td>Static site shell, Pyodide Web Worker</td><td>sonnet</td></tr>
+              <tr><td>Iris</td><td><code>viz-specialist</code></td><td>Chart.js charts, honest labels, displaCy embedding</td><td>sonnet</td></tr>
+              <tr><td>Remy</td><td><code>deploy-engineer</code></td><td><code>netlify.toml</code>, <code>requirements.txt</code> pins, build</td><td>haiku</td></tr>
+              <tr><td>Vera</td><td><code>qa-engineer</code></td><td>pytest, ethics/schema/parity tests, gold-set metrics, Playwright smoke test</td><td>sonnet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card span-2" aria-labelledby="ethics-t">
+        <h2 id="ethics-t">Data &amp; ethics</h2>
+        <ul>
+          <li><strong>Synthetic data.</strong> Every comment shown is synthetic (<code>is_synthetic: true</code>), generated from seeded templates for demonstration only. It does not reflect any real product's performance.</li>
+          <li><strong>Fictional manufacturers.</strong> Northbeam Surgical, Kestrel MedTech, Halvorsen Instruments, Bluepeak Supply Co., Corvane Medical, Tidewell Devices, Aldermoor Healthcare and Quillfield Labs are invented names. Differences between them were built into the generator for the demo.</li>
+          <li><strong>No patient data.</strong> No patient, staff or facility information is used; rooms are "OR 1"–"OR 12". The build scans published text for PHI-like patterns and fails if any are found. Please do not type patient information into the live analyzer (it stays in your browser regardless).</li>
+          <li><strong>openFDA MAUDE.</strong> No MAUDE snapshot is committed in this build, and the Netlify build never calls openFDA. If one is added later, MAUDE reports are unverified, may be incomplete or duplicated, and cannot be used to estimate how often a device malfunctions or to compare devices; the site would only report shares of reports.</li>
+          <li><strong>Evaluation labels.</strong> The team gold set (159 comments) was labeled in one pass by the build session; template-derived labels are reported separately and are not human labels.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OR Insight — NLP final project. <a href="https://github.com/lmcrock/NLPFinal">github.com/lmcrock/NLPFinal</a> · <a href="index.html">Back to the dashboard</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1466 @@
+{
+ "12 mm trocar": [
+  "INSTRUMENT",
+  "trocar"
+ ],
+ "5 mm trocar": [
+  "INSTRUMENT",
+  "trocar"
+ ],
+ "adson": [
+  "INSTRUMENT",
+  "adson_forceps"
+ ],
+ "adson forceps": [
+  "INSTRUMENT",
+  "adson_forceps"
+ ],
+ "adson pickups": [
+  "INSTRUMENT",
+  "adson_forceps"
+ ],
+ "adsons": [
+  "INSTRUMENT",
+  "adson_forceps"
+ ],
+ "alarmed": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "alarming": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "aldermoor": [
+  "MANUFACTURER",
+  "aldermoor"
+ ],
+ "aldermoor healthcare": [
+  "MANUFACTURER",
+  "aldermoor"
+ ],
+ "allis": [
+  "INSTRUMENT",
+  "allis_clamp"
+ ],
+ "allis clamp": [
+  "INSTRUMENT",
+  "allis_clamp"
+ ],
+ "allis clamps": [
+  "INSTRUMENT",
+  "allis_clamp"
+ ],
+ "autoclave": [
+  "EQUIPMENT",
+  "sterilizer"
+ ],
+ "autoclaves": [
+  "EQUIPMENT",
+  "sterilizer"
+ ],
+ "awkward": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "babcock": [
+  "INSTRUMENT",
+  "babcock_clamp"
+ ],
+ "babcock clamp": [
+  "INSTRUMENT",
+  "babcock_clamp"
+ ],
+ "babcock clamps": [
+  "INSTRUMENT",
+  "babcock_clamp"
+ ],
+ "babcocks": [
+  "INSTRUMENT",
+  "babcock_clamp"
+ ],
+ "back order": [
+  "ISSUE",
+  "backorder"
+ ],
+ "back ordered": [
+  "ISSUE",
+  "backorder"
+ ],
+ "back-ordered": [
+  "ISSUE",
+  "backorder"
+ ],
+ "backorder": [
+  "ISSUE",
+  "backorder"
+ ],
+ "backordered": [
+  "ISSUE",
+  "backorder"
+ ],
+ "balfour": [
+  "INSTRUMENT",
+  "balfour_retractor"
+ ],
+ "balfour retractor": [
+  "INSTRUMENT",
+  "balfour_retractor"
+ ],
+ "balfour retractors": [
+  "INSTRUMENT",
+  "balfour_retractor"
+ ],
+ "bed controls": [
+  "EQUIPMENT",
+  "or_table"
+ ],
+ "bioburden": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "bluepeak": [
+  "MANUFACTURER",
+  "bluepeak"
+ ],
+ "bluepeak supply": [
+  "MANUFACTURER",
+  "bluepeak"
+ ],
+ "bluepeak supply co": [
+  "MANUFACTURER",
+  "bluepeak"
+ ],
+ "bluepeak supply co .": [
+  "MANUFACTURER",
+  "bluepeak"
+ ],
+ "blunt": [
+  "ISSUE",
+  "dull"
+ ],
+ "bone wax": [
+  "SUPPLY",
+  "bone_wax"
+ ],
+ "boom monitor": [
+  "EQUIPMENT",
+  "monitor"
+ ],
+ "boom monitors": [
+  "EQUIPMENT",
+  "monitor"
+ ],
+ "bovie": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "bovie generator": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "bovie pad": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "bovie pads": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "bovie pencil": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "bovie pencils": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "bovie tip": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "breaks": [
+  "ISSUE",
+  "fray"
+ ],
+ "broke": [
+  "ISSUE",
+  "fray"
+ ],
+ "broken": [
+  "ISSUE",
+  "fray"
+ ],
+ "c arm": [
+  "EQUIPMENT",
+  "c_arm"
+ ],
+ "c-arm": [
+  "EQUIPMENT",
+  "c_arm"
+ ],
+ "c-arm drape": [
+  "SUPPLY",
+  "drape"
+ ],
+ "c-arm drapes": [
+  "SUPPLY",
+  "drape"
+ ],
+ "c-arms": [
+  "EQUIPMENT",
+  "c_arm"
+ ],
+ "camera": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "camera tower": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "camera towers": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "cautery generator": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "cautery pencil": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "cautery pencils": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "cheap": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "circular stapler": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "circular staplers": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "clip applicator": [
+  "INSTRUMENT",
+  "clip_applier"
+ ],
+ "clip applier": [
+  "INSTRUMENT",
+  "clip_applier"
+ ],
+ "clip appliers": [
+  "INSTRUMENT",
+  "clip_applier"
+ ],
+ "clunky": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "confusing": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "contaminated": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "contamination": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "corvane": [
+  "MANUFACTURER",
+  "corvane"
+ ],
+ "corvane medical": [
+  "MANUFACTURER",
+  "corvane"
+ ],
+ "cumbersome": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "deaver": [
+  "INSTRUMENT",
+  "deaver_retractor"
+ ],
+ "deaver retractor": [
+  "INSTRUMENT",
+  "deaver_retractor"
+ ],
+ "deaver retractors": [
+  "INSTRUMENT",
+  "deaver_retractor"
+ ],
+ "deavers": [
+  "INSTRUMENT",
+  "deaver_retractor"
+ ],
+ "debakey": [
+  "INSTRUMENT",
+  "debakey_forceps"
+ ],
+ "debakey forceps": [
+  "INSTRUMENT",
+  "debakey_forceps"
+ ],
+ "debakeys": [
+  "INSTRUMENT",
+  "debakey_forceps"
+ ],
+ "debris": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "delay": [
+  "ISSUE",
+  "delay"
+ ],
+ "delayed": [
+  "ISSUE",
+  "delay"
+ ],
+ "delays": [
+  "ISSUE",
+  "delay"
+ ],
+ "did n't fire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "did not fire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "died": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "dirty": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "dispersive pad": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "dispersive pads": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "drape": [
+  "SUPPLY",
+  "drape"
+ ],
+ "drapes": [
+  "SUPPLY",
+  "drape"
+ ],
+ "dull": [
+  "ISSUE",
+  "dull"
+ ],
+ "duller": [
+  "ISSUE",
+  "dull"
+ ],
+ "electrosurgical generator": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "electrosurgical generators": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "electrosurgical pencil": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "electrosurgical pencils": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "electrosurgical_unit": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "electrosurgical_unit generator": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "electrosurgical_unit generators": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "electrosurgical_unit pencil": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "endo bag": [
+  "SUPPLY",
+  "specimen_bag"
+ ],
+ "endo bags": [
+  "SUPPLY",
+  "specimen_bag"
+ ],
+ "error code": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "error codes": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "esu": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "esu generator": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "esu generators": [
+  "EQUIPMENT",
+  "esu_generator"
+ ],
+ "esu pencil": [
+  "INSTRUMENT",
+  "esu_pencil"
+ ],
+ "expired": [
+  "ISSUE",
+  "expired"
+ ],
+ "failed to fire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "flickered": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "flickering": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "flimsy": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "fluoro unit": [
+  "EQUIPMENT",
+  "c_arm"
+ ],
+ "foley": [
+  "SUPPLY",
+  "foley"
+ ],
+ "foley catheter": [
+  "SUPPLY",
+  "foley"
+ ],
+ "foley catheters": [
+  "SUPPLY",
+  "foley"
+ ],
+ "foley kit": [
+  "SUPPLY",
+  "foley"
+ ],
+ "foley kits": [
+  "SUPPLY",
+  "foley"
+ ],
+ "foleys": [
+  "SUPPLY",
+  "foley"
+ ],
+ "forced-air warmer": [
+  "EQUIPMENT",
+  "warming_blanket"
+ ],
+ "fray": [
+  "ISSUE",
+  "fray"
+ ],
+ "frayed": [
+  "ISSUE",
+  "fray"
+ ],
+ "fraying": [
+  "ISSUE",
+  "fray"
+ ],
+ "freezes": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "froze": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "glove": [
+  "SUPPLY",
+  "gloves"
+ ],
+ "gloves": [
+  "SUPPLY",
+  "gloves"
+ ],
+ "gown": [
+  "SUPPLY",
+  "gown"
+ ],
+ "gowns": [
+  "SUPPLY",
+  "gown"
+ ],
+ "grasper": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "graspers": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "grounding pad": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "grounding pads": [
+  "SUPPLY",
+  "grounding_pad"
+ ],
+ "halvorsen": [
+  "MANUFACTURER",
+  "halvorsen"
+ ],
+ "halvorsen instruments": [
+  "MANUFACTURER",
+  "halvorsen"
+ ],
+ "hard to load": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "hard to open": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "hard to use": [
+  "ISSUE",
+  "hard_to_use"
+ ],
+ "headlamp": [
+  "EQUIPMENT",
+  "headlight"
+ ],
+ "headlamps": [
+  "EQUIPMENT",
+  "headlight"
+ ],
+ "headlight": [
+  "EQUIPMENT",
+  "headlight"
+ ],
+ "headlights": [
+  "EQUIPMENT",
+  "headlight"
+ ],
+ "hemostat": [
+  "INSTRUMENT",
+  "hemostat"
+ ],
+ "hemostatic agent": [
+  "SUPPLY",
+  "hemostatic_agent"
+ ],
+ "hemostatic agents": [
+  "SUPPLY",
+  "hemostatic_agent"
+ ],
+ "hemostatic matrix": [
+  "SUPPLY",
+  "hemostatic_agent"
+ ],
+ "hemostatic powder": [
+  "SUPPLY",
+  "hemostatic_agent"
+ ],
+ "hemostats": [
+  "INSTRUMENT",
+  "hemostat"
+ ],
+ "hernia mesh": [
+  "SUPPLY",
+  "mesh"
+ ],
+ "incomplete": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "incomplete set": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "incomplete tray": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "instrument set": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "instrument sets": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "instrument tray": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "instrument trays": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "insufflation unit": [
+  "EQUIPMENT",
+  "insufflator"
+ ],
+ "insufflator": [
+  "EQUIPMENT",
+  "insufflator"
+ ],
+ "insufflators": [
+  "EQUIPMENT",
+  "insufflator"
+ ],
+ "jam": [
+  "ISSUE",
+  "jam"
+ ],
+ "jammed": [
+  "ISSUE",
+  "jam"
+ ],
+ "jamming": [
+  "ISSUE",
+  "jam"
+ ],
+ "jams": [
+  "ISSUE",
+  "jam"
+ ],
+ "kelley clamp": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kelly": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kelly clamp": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kelly clamps": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kelly hemostat": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kelly hemostats": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kellys": [
+  "INSTRUMENT",
+  "kelly_clamp"
+ ],
+ "kept alarming": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "kestrel": [
+  "MANUFACTURER",
+  "kestrel"
+ ],
+ "kestrel medtech": [
+  "MANUFACTURER",
+  "kestrel"
+ ],
+ "knife blade": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "knife blades": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "lap grasper": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "lap graspers": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "lap pad": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "lap pads": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "lap set": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "lap sponge": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "lap sponges": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "laparoscopic grasper": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "laparoscopic graspers": [
+  "INSTRUMENT",
+  "lap_grasper"
+ ],
+ "laparoscopy tower": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "laparotomy drape": [
+  "SUPPLY",
+  "drape"
+ ],
+ "laparotomy sponges": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "leak": [
+  "ISSUE",
+  "leak"
+ ],
+ "leaked": [
+  "ISSUE",
+  "leak"
+ ],
+ "leaking": [
+  "ISSUE",
+  "leak"
+ ],
+ "leaks": [
+  "ISSUE",
+  "leak"
+ ],
+ "leaky": [
+  "ISSUE",
+  "leak"
+ ],
+ "light cable": [
+  "EQUIPMENT",
+  "light_source"
+ ],
+ "light cables": [
+  "EQUIPMENT",
+  "light_source"
+ ],
+ "light source": [
+  "EQUIPMENT",
+  "light_source"
+ ],
+ "light sources": [
+  "EQUIPMENT",
+  "light_source"
+ ],
+ "linear stapler": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "linear staplers": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "loose": [
+  "ISSUE",
+  "loose"
+ ],
+ "major set": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "malfunction": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "malfunctioned": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "malfunctioning": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "mayo scissor": [
+  "INSTRUMENT",
+  "mayo_scissors"
+ ],
+ "mayo scissors": [
+  "INSTRUMENT",
+  "mayo_scissors"
+ ],
+ "mayos": [
+  "INSTRUMENT",
+  "mayo_scissors"
+ ],
+ "mesh": [
+  "SUPPLY",
+  "mesh"
+ ],
+ "metz": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metz scissors": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metzenbalm scissors": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metzenbaum": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metzenbaum scissor": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metzenbaum scissors": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "metzenbaums": [
+  "INSTRUMENT",
+  "metzenbaum_scissors"
+ ],
+ "microscope": [
+  "EQUIPMENT",
+  "microscope"
+ ],
+ "microscopes": [
+  "EQUIPMENT",
+  "microscope"
+ ],
+ "misfire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "misfired": [
+  "ISSUE",
+  "misfire"
+ ],
+ "misfires": [
+  "ISSUE",
+  "misfire"
+ ],
+ "misfiring": [
+  "ISSUE",
+  "misfire"
+ ],
+ "missing": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "monitor": [
+  "EQUIPMENT",
+  "monitor"
+ ],
+ "monitors": [
+  "EQUIPMENT",
+  "monitor"
+ ],
+ "mosquito clamp": [
+  "INSTRUMENT",
+  "hemostat"
+ ],
+ "mosquito clamps": [
+  "INSTRUMENT",
+  "hemostat"
+ ],
+ "needle driver": [
+  "INSTRUMENT",
+  "needle_driver"
+ ],
+ "needle drivers": [
+  "INSTRUMENT",
+  "needle_driver"
+ ],
+ "needle holder": [
+  "INSTRUMENT",
+  "needle_driver"
+ ],
+ "needle holders": [
+  "INSTRUMENT",
+  "needle_driver"
+ ],
+ "no_10 blade": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "no_10 blades": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "no_15 blade": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "no_15 blades": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "northbeam": [
+  "MANUFACTURER",
+  "northbeam"
+ ],
+ "northbeam surgical": [
+  "MANUFACTURER",
+  "northbeam"
+ ],
+ "not in the tray": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "operating table": [
+  "EQUIPMENT",
+  "or_table"
+ ],
+ "operating tables": [
+  "EQUIPMENT",
+  "or_table"
+ ],
+ "operating_room table": [
+  "EQUIPMENT",
+  "or_table"
+ ],
+ "operating_room tables": [
+  "EQUIPMENT",
+  "or_table"
+ ],
+ "out of stock": [
+  "ISSUE",
+  "backorder"
+ ],
+ "outdated": [
+  "ISSUE",
+  "expired"
+ ],
+ "overheat": [
+  "ISSUE",
+  "overheat"
+ ],
+ "overheated": [
+  "ISSUE",
+  "overheat"
+ ],
+ "overheating": [
+  "ISSUE",
+  "overheat"
+ ],
+ "overheats": [
+  "ISSUE",
+  "overheat"
+ ],
+ "pan": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "past expiration": [
+  "ISSUE",
+  "expired"
+ ],
+ "port trocar": [
+  "INSTRUMENT",
+  "trocar"
+ ],
+ "prep applicator": [
+  "SUPPLY",
+  "skin_prep"
+ ],
+ "prep applicators": [
+  "SUPPLY",
+  "skin_prep"
+ ],
+ "prep sticks": [
+  "SUPPLY",
+  "skin_prep"
+ ],
+ "quillfield": [
+  "MANUFACTURER",
+  "quillfield"
+ ],
+ "quillfield labs": [
+  "MANUFACTURER",
+  "quillfield"
+ ],
+ "ran out": [
+  "ISSUE",
+  "backorder"
+ ],
+ "raytec": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "raytec sponges": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "raytecs": [
+  "SUPPLY",
+  "lap_sponge"
+ ],
+ "reload": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "reloads": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "residue": [
+  "ISSUE",
+  "bioburden"
+ ],
+ "rich retractor": [
+  "INSTRUMENT",
+  "richardson_retractor"
+ ],
+ "richardson retractor": [
+  "INSTRUMENT",
+  "richardson_retractor"
+ ],
+ "richardson retractors": [
+  "INSTRUMENT",
+  "richardson_retractor"
+ ],
+ "richardsons": [
+  "INSTRUMENT",
+  "richardson_retractor"
+ ],
+ "ripped": [
+  "ISSUE",
+  "tear"
+ ],
+ "ripping": [
+  "ISSUE",
+  "tear"
+ ],
+ "rips": [
+  "ISSUE",
+  "tear"
+ ],
+ "robot": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "robot arm": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "robot arms": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "robotic arm": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "robotic arms": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "scalpel": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "scalpels": [
+  "INSTRUMENT",
+  "scalpel"
+ ],
+ "scope camera": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "sharps container": [
+  "SUPPLY",
+  "sharps_container"
+ ],
+ "sharps containers": [
+  "SUPPLY",
+  "sharps_container"
+ ],
+ "shut down": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "shut off": [
+  "ISSUE",
+  "malfunction"
+ ],
+ "size_2_0 suture": [
+  "SUPPLY",
+  "suture"
+ ],
+ "size_3_0 suture": [
+  "SUPPLY",
+  "suture"
+ ],
+ "size_4_0 suture": [
+  "SUPPLY",
+  "suture"
+ ],
+ "skin prep": [
+  "SUPPLY",
+  "skin_prep"
+ ],
+ "skin stapler": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "skin staplers": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "slipped": [
+  "ISSUE",
+  "loose"
+ ],
+ "slipping": [
+  "ISSUE",
+  "loose"
+ ],
+ "slips": [
+  "ISSUE",
+  "loose"
+ ],
+ "slow turnover": [
+  "ISSUE",
+  "delay"
+ ],
+ "snapped": [
+  "ISSUE",
+  "fray"
+ ],
+ "specimen bag": [
+  "SUPPLY",
+  "specimen_bag"
+ ],
+ "specimen bags": [
+  "SUPPLY",
+  "specimen_bag"
+ ],
+ "specimen retrieval bag": [
+  "SUPPLY",
+  "specimen_bag"
+ ],
+ "staple cartridge": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "staple cartridges": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "staple reload": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "staple reloads": [
+  "SUPPLY",
+  "staple_cartridge"
+ ],
+ "stapler": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "staplers": [
+  "INSTRUMENT",
+  "stapler"
+ ],
+ "sterile gloves": [
+  "SUPPLY",
+  "gloves"
+ ],
+ "sterile gown": [
+  "SUPPLY",
+  "gown"
+ ],
+ "sterile gowns": [
+  "SUPPLY",
+  "gown"
+ ],
+ "sterilizer": [
+  "EQUIPMENT",
+  "sterilizer"
+ ],
+ "sterilizers": [
+  "EQUIPMENT",
+  "sterilizer"
+ ],
+ "stock-out": [
+  "ISSUE",
+  "backorder"
+ ],
+ "stuck": [
+  "ISSUE",
+  "jam"
+ ],
+ "suction canister": [
+  "EQUIPMENT",
+  "suction_canister"
+ ],
+ "suction canisters": [
+  "EQUIPMENT",
+  "suction_canister"
+ ],
+ "suction regulator": [
+  "EQUIPMENT",
+  "suction_canister"
+ ],
+ "suction tip": [
+  "INSTRUMENT",
+  "yankauer"
+ ],
+ "suction tips": [
+  "INSTRUMENT",
+  "yankauer"
+ ],
+ "surgical drape": [
+  "SUPPLY",
+  "drape"
+ ],
+ "surgical drapes": [
+  "SUPPLY",
+  "drape"
+ ],
+ "surgical gloves": [
+  "SUPPLY",
+  "gloves"
+ ],
+ "surgical gown": [
+  "SUPPLY",
+  "gown"
+ ],
+ "surgical gowns": [
+  "SUPPLY",
+  "gown"
+ ],
+ "surgical mesh": [
+  "SUPPLY",
+  "mesh"
+ ],
+ "surgical microscope": [
+  "EQUIPMENT",
+  "microscope"
+ ],
+ "surgical robot": [
+  "EQUIPMENT",
+  "surgical_robot"
+ ],
+ "suture": [
+  "SUPPLY",
+  "suture"
+ ],
+ "suture pack": [
+  "SUPPLY",
+  "suture"
+ ],
+ "suture packs": [
+  "SUPPLY",
+  "suture"
+ ],
+ "sutures": [
+  "SUPPLY",
+  "suture"
+ ],
+ "tear": [
+  "ISSUE",
+  "tear"
+ ],
+ "tearing": [
+  "ISSUE",
+  "tear"
+ ],
+ "tears": [
+  "ISSUE",
+  "tear"
+ ],
+ "tidewell": [
+  "MANUFACTURER",
+  "tidewell"
+ ],
+ "tidewell devices": [
+  "MANUFACTURER",
+  "tidewell"
+ ],
+ "too hot": [
+  "ISSUE",
+  "overheat"
+ ],
+ "tore": [
+  "ISSUE",
+  "tear"
+ ],
+ "torn": [
+  "ISSUE",
+  "tear"
+ ],
+ "tourniquet": [
+  "EQUIPMENT",
+  "tourniquet"
+ ],
+ "tourniquet cuff": [
+  "EQUIPMENT",
+  "tourniquet"
+ ],
+ "tourniquet machine": [
+  "EQUIPMENT",
+  "tourniquet"
+ ],
+ "tourniquets": [
+  "EQUIPMENT",
+  "tourniquet"
+ ],
+ "tray": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "trays": [
+  "EQUIPMENT",
+  "instrument_tray"
+ ],
+ "trocar": [
+  "INSTRUMENT",
+  "trocar"
+ ],
+ "trocars": [
+  "INSTRUMENT",
+  "trocar"
+ ],
+ "turnover took": [
+  "ISSUE",
+  "delay"
+ ],
+ "video tower": [
+  "EQUIPMENT",
+  "camera_tower"
+ ],
+ "waited": [
+  "ISSUE",
+  "delay"
+ ],
+ "waiting": [
+  "ISSUE",
+  "delay"
+ ],
+ "wall suction": [
+  "EQUIPMENT",
+  "suction_canister"
+ ],
+ "warming blanket": [
+  "EQUIPMENT",
+  "warming_blanket"
+ ],
+ "warming blankets": [
+  "EQUIPMENT",
+  "warming_blanket"
+ ],
+ "warming unit": [
+  "EQUIPMENT",
+  "warming_blanket"
+ ],
+ "was n't in the tray": [
+  "ISSUE",
+  "missing_item"
+ ],
+ "weitlaner": [
+  "INSTRUMENT",
+  "weitlaner_retractor"
+ ],
+ "weitlaner retractor": [
+  "INSTRUMENT",
+  "weitlaner_retractor"
+ ],
+ "weitlaner retractors": [
+  "INSTRUMENT",
+  "weitlaner_retractor"
+ ],
+ "weitlaners": [
+  "INSTRUMENT",
+  "weitlaner_retractor"
+ ],
+ "wet pack": [
+  "ISSUE",
+  "wet_pack"
+ ],
+ "wet packs": [
+  "ISSUE",
+  "wet_pack"
+ ],
+ "wet tray": [
+  "ISSUE",
+  "wet_pack"
+ ],
+ "wet trays": [
+  "ISSUE",
+  "wet_pack"
+ ],
+ "wo n't fire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "wobbles": [
+  "ISSUE",
+  "loose"
+ ],
+ "wobbly": [
+  "ISSUE",
+  "loose"
+ ],
+ "would n't fire": [
+  "ISSUE",
+  "misfire"
+ ],
+ "yankauer": [
+  "INSTRUMENT",
+  "yankauer"
+ ],
+ "yankauer suction": [
+  "INSTRUMENT",
+  "yankauer"
+ ],
+ "yankauers": [
+  "INSTRUMENT",
+  "yankauer"
+ ]
+}

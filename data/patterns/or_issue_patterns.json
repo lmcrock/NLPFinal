@@ -1,0 +1,844 @@
+[
+ {
+  "id": "misfire",
+  "name": "Misfire",
+  "patterns": [
+   [
+    {
+     "LEMMA": "misfire"
+    }
+   ],
+   [
+    {
+     "LOWER": "misfire"
+    }
+   ],
+   [
+    {
+     "LOWER": "misfired"
+    }
+   ],
+   [
+    {
+     "LOWER": "misfires"
+    }
+   ],
+   [
+    {
+     "LOWER": "misfiring"
+    }
+   ],
+   [
+    {
+     "LOWER": "did"
+    },
+    {
+     "LOWER": "not"
+    },
+    {
+     "LOWER": "fire"
+    }
+   ],
+   [
+    {
+     "LOWER": "did"
+    },
+    {
+     "LOWER": "n't"
+    },
+    {
+     "LOWER": "fire"
+    }
+   ],
+   [
+    {
+     "LOWER": "failed"
+    },
+    {
+     "LOWER": "to"
+    },
+    {
+     "LOWER": "fire"
+    }
+   ],
+   [
+    {
+     "LOWER": "wo"
+    },
+    {
+     "LOWER": "n't"
+    },
+    {
+     "LOWER": "fire"
+    }
+   ],
+   [
+    {
+     "LOWER": "would"
+    },
+    {
+     "LOWER": "n't"
+    },
+    {
+     "LOWER": "fire"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "jam",
+  "name": "Jam",
+  "patterns": [
+   [
+    {
+     "LEMMA": "jam"
+    }
+   ],
+   [
+    {
+     "LOWER": "jam"
+    }
+   ],
+   [
+    {
+     "LOWER": "jammed"
+    }
+   ],
+   [
+    {
+     "LOWER": "jams"
+    }
+   ],
+   [
+    {
+     "LOWER": "jamming"
+    }
+   ],
+   [
+    {
+     "LOWER": "stuck"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "dull",
+  "name": "Dull",
+  "patterns": [
+   [
+    {
+     "LEMMA": "dull"
+    }
+   ],
+   [
+    {
+     "LOWER": "dull"
+    }
+   ],
+   [
+    {
+     "LOWER": "duller"
+    }
+   ],
+   [
+    {
+     "LOWER": "blunt"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "tear",
+  "name": "Tear / rip",
+  "patterns": [
+   [
+    {
+     "LEMMA": "tear"
+    }
+   ],
+   [
+    {
+     "LEMMA": "rip"
+    }
+   ],
+   [
+    {
+     "LOWER": "tear"
+    }
+   ],
+   [
+    {
+     "LOWER": "tears"
+    }
+   ],
+   [
+    {
+     "LOWER": "tore"
+    }
+   ],
+   [
+    {
+     "LOWER": "torn"
+    }
+   ],
+   [
+    {
+     "LOWER": "tearing"
+    }
+   ],
+   [
+    {
+     "LOWER": "ripped"
+    }
+   ],
+   [
+    {
+     "LOWER": "rips"
+    }
+   ],
+   [
+    {
+     "LOWER": "ripping"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "fray",
+  "name": "Fray / break",
+  "patterns": [
+   [
+    {
+     "LEMMA": "fray"
+    }
+   ],
+   [
+    {
+     "LEMMA": "snap"
+    }
+   ],
+   [
+    {
+     "LOWER": "fray"
+    }
+   ],
+   [
+    {
+     "LOWER": "frayed"
+    }
+   ],
+   [
+    {
+     "LOWER": "fraying"
+    }
+   ],
+   [
+    {
+     "LOWER": "snapped"
+    }
+   ],
+   [
+    {
+     "LOWER": "breaks"
+    }
+   ],
+   [
+    {
+     "LOWER": "broke"
+    }
+   ],
+   [
+    {
+     "LOWER": "broken"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "leak",
+  "name": "Leak",
+  "patterns": [
+   [
+    {
+     "LEMMA": "leak"
+    }
+   ],
+   [
+    {
+     "LOWER": "leak"
+    }
+   ],
+   [
+    {
+     "LOWER": "leaks"
+    }
+   ],
+   [
+    {
+     "LOWER": "leaked"
+    }
+   ],
+   [
+    {
+     "LOWER": "leaking"
+    }
+   ],
+   [
+    {
+     "LOWER": "leaky"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "loose",
+  "name": "Loose / slipping",
+  "patterns": [
+   [
+    {
+     "LEMMA": "slip"
+    }
+   ],
+   [
+    {
+     "LOWER": "loose"
+    }
+   ],
+   [
+    {
+     "LOWER": "slipping"
+    }
+   ],
+   [
+    {
+     "LOWER": "slipped"
+    }
+   ],
+   [
+    {
+     "LOWER": "slips"
+    }
+   ],
+   [
+    {
+     "LOWER": "wobbly"
+    }
+   ],
+   [
+    {
+     "LOWER": "wobbles"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "overheat",
+  "name": "Overheating",
+  "patterns": [
+   [
+    {
+     "LEMMA": "overheat"
+    }
+   ],
+   [
+    {
+     "LOWER": "overheat"
+    }
+   ],
+   [
+    {
+     "LOWER": "overheated"
+    }
+   ],
+   [
+    {
+     "LOWER": "overheating"
+    }
+   ],
+   [
+    {
+     "LOWER": "overheats"
+    }
+   ],
+   [
+    {
+     "LOWER": "too"
+    },
+    {
+     "LOWER": "hot"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "malfunction",
+  "name": "Malfunction / error",
+  "patterns": [
+   [
+    {
+     "LEMMA": "malfunction"
+    }
+   ],
+   [
+    {
+     "LOWER": "malfunction"
+    }
+   ],
+   [
+    {
+     "LOWER": "malfunctioned"
+    }
+   ],
+   [
+    {
+     "LOWER": "malfunctioning"
+    }
+   ],
+   [
+    {
+     "LOWER": "error"
+    },
+    {
+     "LOWER": "code"
+    }
+   ],
+   [
+    {
+     "LOWER": "error"
+    },
+    {
+     "LOWER": "codes"
+    }
+   ],
+   [
+    {
+     "LOWER": "alarmed"
+    }
+   ],
+   [
+    {
+     "LOWER": "alarming"
+    }
+   ],
+   [
+    {
+     "LOWER": "kept"
+    },
+    {
+     "LOWER": "alarming"
+    }
+   ],
+   [
+    {
+     "LOWER": "shut"
+    },
+    {
+     "LOWER": "off"
+    }
+   ],
+   [
+    {
+     "LOWER": "shut"
+    },
+    {
+     "LOWER": "down"
+    }
+   ],
+   [
+    {
+     "LOWER": "died"
+    }
+   ],
+   [
+    {
+     "LOWER": "froze"
+    }
+   ],
+   [
+    {
+     "LOWER": "freezes"
+    }
+   ],
+   [
+    {
+     "LOWER": "flickering"
+    }
+   ],
+   [
+    {
+     "LOWER": "flickered"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wet_pack",
+  "name": "Wet pack",
+  "patterns": [
+   [
+    {
+     "LOWER": "wet"
+    },
+    {
+     "LOWER": "pack"
+    }
+   ],
+   [
+    {
+     "LOWER": "wet"
+    },
+    {
+     "LOWER": "packs"
+    }
+   ],
+   [
+    {
+     "LOWER": "wet"
+    },
+    {
+     "LOWER": "tray"
+    }
+   ],
+   [
+    {
+     "LOWER": "wet"
+    },
+    {
+     "LOWER": "trays"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "missing_item",
+  "name": "Missing item",
+  "patterns": [
+   [
+    {
+     "LOWER": "missing"
+    }
+   ],
+   [
+    {
+     "LOWER": "incomplete"
+    },
+    {
+     "LOWER": "tray"
+    }
+   ],
+   [
+    {
+     "LOWER": "incomplete"
+    },
+    {
+     "LOWER": "set"
+    }
+   ],
+   [
+    {
+     "LOWER": "incomplete"
+    }
+   ],
+   [
+    {
+     "LOWER": "not"
+    },
+    {
+     "LOWER": "in"
+    },
+    {
+     "LOWER": "the"
+    },
+    {
+     "LOWER": "tray"
+    }
+   ],
+   [
+    {
+     "LOWER": "was"
+    },
+    {
+     "LOWER": "n't"
+    },
+    {
+     "LOWER": "in"
+    },
+    {
+     "LOWER": "the"
+    },
+    {
+     "LOWER": "tray"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "backorder",
+  "name": "Back order / stock-out",
+  "patterns": [
+   [
+    {
+     "LEMMA": "backorder"
+    }
+   ],
+   [
+    {
+     "LOWER": "back"
+    },
+    {
+     "LOWER": "ordered"
+    }
+   ],
+   [
+    {
+     "LOWER": "back"
+    },
+    {
+     "LOWER": "-"
+    },
+    {
+     "LOWER": "ordered"
+    }
+   ],
+   [
+    {
+     "LOWER": "backordered"
+    }
+   ],
+   [
+    {
+     "LOWER": "backorder"
+    }
+   ],
+   [
+    {
+     "LOWER": "back"
+    },
+    {
+     "LOWER": "order"
+    }
+   ],
+   [
+    {
+     "LOWER": "out"
+    },
+    {
+     "LOWER": "of"
+    },
+    {
+     "LOWER": "stock"
+    }
+   ],
+   [
+    {
+     "LOWER": "stock"
+    },
+    {
+     "LOWER": "-"
+    },
+    {
+     "LOWER": "out"
+    }
+   ],
+   [
+    {
+     "LOWER": "ran"
+    },
+    {
+     "LOWER": "out"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "expired",
+  "name": "Expired",
+  "patterns": [
+   [
+    {
+     "LEMMA": "expire"
+    }
+   ],
+   [
+    {
+     "LOWER": "expired"
+    }
+   ],
+   [
+    {
+     "LOWER": "past"
+    },
+    {
+     "LOWER": "expiration"
+    }
+   ],
+   [
+    {
+     "LOWER": "outdated"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "bioburden",
+  "name": "Bioburden / contamination",
+  "patterns": [
+   [
+    {
+     "LEMMA": "contaminate"
+    }
+   ],
+   [
+    {
+     "LOWER": "bioburden"
+    }
+   ],
+   [
+    {
+     "LOWER": "contaminated"
+    }
+   ],
+   [
+    {
+     "LOWER": "contamination"
+    }
+   ],
+   [
+    {
+     "LOWER": "debris"
+    }
+   ],
+   [
+    {
+     "LOWER": "residue"
+    }
+   ],
+   [
+    {
+     "LOWER": "dirty"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "delay",
+  "name": "Delay / turnover",
+  "patterns": [
+   [
+    {
+     "LEMMA": "delay"
+    }
+   ],
+   [
+    {
+     "LOWER": "delay"
+    }
+   ],
+   [
+    {
+     "LOWER": "delays"
+    }
+   ],
+   [
+    {
+     "LOWER": "delayed"
+    }
+   ],
+   [
+    {
+     "LOWER": "waited"
+    }
+   ],
+   [
+    {
+     "LOWER": "waiting"
+    }
+   ],
+   [
+    {
+     "LOWER": "slow"
+    },
+    {
+     "LOWER": "turnover"
+    }
+   ],
+   [
+    {
+     "LOWER": "turnover"
+    },
+    {
+     "LOWER": "took"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "hard_to_use",
+  "name": "Hard to use",
+  "patterns": [
+   [
+    {
+     "LOWER": "hard"
+    },
+    {
+     "LOWER": "to"
+    },
+    {
+     "LOWER": "load"
+    }
+   ],
+   [
+    {
+     "LOWER": "hard"
+    },
+    {
+     "LOWER": "to"
+    },
+    {
+     "LOWER": "open"
+    }
+   ],
+   [
+    {
+     "LOWER": "hard"
+    },
+    {
+     "LOWER": "to"
+    },
+    {
+     "LOWER": "use"
+    }
+   ],
+   [
+    {
+     "LOWER": "clunky"
+    }
+   ],
+   [
+    {
+     "LOWER": "cumbersome"
+    }
+   ],
+   [
+    {
+     "LOWER": "confusing"
+    }
+   ],
+   [
+    {
+     "LOWER": "awkward"
+    }
+   ],
+   [
+    {
+     "LOWER": "flimsy"
+    }
+   ],
+   [
+    {
+     "LOWER": "cheap"
+    }
+   ]
+  ]
+ }
+]

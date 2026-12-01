@@ -1,0 +1,6 @@
+# OR Insight build dependencies (owner: deploy-engineer / Remy). Netlify pip-installs this
+# file before the build command. Pins must stay consistent with docs/04 and skill version-pinning.
+nltk==3.9.4      # must equal the NLTK prebuilt in Pyodide 314.0.8 (live analyzer parity)
+spacy==3.8.18    # exact pin; cp312 manylinux_2_28 wheel verified on PyPI 2026-12-01
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Test-only (not needed by the Netlify build): pytest

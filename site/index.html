@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OR Insight — Surgical Supply Feedback Analyzer</title>
+  <meta name="description" content="OR Insight analyzes synthetic operating-room staff feedback about surgical instruments, supplies and equipment with NLTK and spaCy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5cad'/%3E%3Cpath d='M9 16h14M16 9v14' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply a saved theme before first paint (per-viewer convenience only).
+    try { const t = localStorage.getItem("or-insight-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <!-- Chart.js pinned (skill version-pinning). -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OR Insight home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5cad"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <span>OR Insight <small>Surgical Supply Feedback Analyzer</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#overview" aria-current="page">Dashboard</a>
+        <a href="index.html#explorer">Comments</a>
+        <a href="index.html#live">Live analyzer</a>
+        <a href="resources.html">Resources</a>
+      </nav>
+      <div class="header-tools">
+        <span class="badge synthetic" title="Every comment in this dashboard is synthetic">Synthetic data</span>
+        <button class="btn small" id="theme-toggle" type="button" aria-label="Switch color theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Surgical supply feedback, analyzed with NLTK and spaCy</h1>
+      <p class="muted">OR Insight turns operating-room staff comments about instruments, supplies, equipment and workflow into entity-level sentiment, recurring problem phrases and issue counts. Every number is computed by real NLP code: spaCy finds <em>what</em> a comment is about, NLTK measures <em>how staff feel</em> and <em>what recurs</em>.</p>
+      <div class="notice" role="note" id="data-notice">
+        <span class="badge synthetic">Synthetic</span>
+        <p id="data-notice-text">All comments are <strong>synthetic</strong> demonstration data (seeded templates, fictional manufacturers). They do not describe any real product, person or patient.</p>
+      </div>
+    </section>
+
+    <!-- ============================ BUILD-TIME ============================ -->
+    <section id="overview" class="block" aria-labelledby="build-title">
+      <div class="mode-banner build">
+        <span class="mode-tag build">Build-time</span>
+        <strong id="build-title">Build-time analysis — spaCy + NLTK, pre-computed during the Netlify build</strong>
+        <span class="small">The full spaCy pipeline (en_core_web_sm + EntityRuler, Matcher, noun chunks, lemmas, dependency parse) and NLTK (tokenizing, VADER + OR lexicon, FreqDist, collocations) ran once in Python when the site was built. The charts below read the resulting static JSON. <span id="build-meta"></span></span>
+      </div>
+
+      <div class="card filter-bar" role="region" aria-labelledby="filters-title">
+        <h2 id="filters-title" class="visually-hidden">Filters</h2>
+        <form class="filters" id="filters" onsubmit="return false">
+          <div class="field"><label for="f-source">Source</label><select id="f-source" name="source"><option value="">All sources</option></select></div>
+          <div class="field"><label for="f-category">Category</label><select id="f-category" name="category"><option value="">All categories</option></select></div>
+          <div class="field"><label for="f-role">Role</label><select id="f-role" name="role"><option value="">All roles</option></select></div>
+          <div class="field"><label for="f-service">Service line</label><select id="f-service" name="service_line"><option value="">All service lines</option></select></div>
+          <div class="field"><button class="btn" type="button" id="f-reset">Reset filters</button></div>
+        </form>
+        <p class="filter-status" id="filter-status" aria-live="polite">Loading data…</p>
+        <div class="active-filters" id="active-filters"></div>
+      </div>
+
+      <div class="kpis block" id="kpis" aria-label="Key figures"></div>
+
+      <div class="grid cols-2 block">
+        <article class="card" aria-labelledby="c-entities-t">
+          <div class="chart-head"><h3 id="c-entities-t">Sentiment by item (spaCy aspects × NLTK VADER)</h3></div>
+          <p class="sub" id="c-entities-sub">Mean VADER compound of the opinions spaCy linked to each item (−1 negative … +1 positive). Click a bar to see those comments.</p>
+          <div class="chart-box tall"><canvas id="chart-entities" role="img" aria-label="Entity sentiment chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-entities"></div></details>
+        </article>
+        <article class="card" aria-labelledby="c-issues-t">
+          <div class="chart-head"><h3 id="c-issues-t">Reported issues (spaCy Matcher)</h3></div>
+          <p class="sub">Comments mentioning each issue type, matched on lemmas and inflected forms. Click a bar to filter comments.</p>
+          <div class="chart-box tall"><canvas id="chart-issues" role="img" aria-label="Issue counts chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-issues"></div></details>
+        </article>
+        <article class="card" aria-labelledby="c-sent-t">
+          <div class="chart-head"><h3 id="c-sent-t">Sentiment mix by category (NLTK VADER + OR lexicon)</h3></div>
+          <p class="sub">Share of comments labeled positive / neutral / negative (compound ≥ 0.05 / between / ≤ −0.05).</p>
+          <div class="chart-box short"><canvas id="chart-sentiment" role="img" aria-label="Sentiment distribution chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-sentiment"></div></details>
+        </article>
+        <article class="card" aria-labelledby="c-seg-t">
+          <div class="chart-head">
+            <h3 id="c-seg-t">Mean sentiment by segment</h3>
+            <div class="controls"><label class="visually-hidden" for="seg-dim">Segment by</label>
+              <select id="seg-dim"><option value="role">Role</option><option value="service_line">Service line</option><option value="category">Category</option></select></div>
+          </div>
+          <p class="sub">Mean VADER compound per segment, with the number of comments (n).</p>
+          <div class="chart-box short"><canvas id="chart-segments" role="img" aria-label="Sentiment by segment chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-segments"></div></details>
+        </article>
+        <article class="card" aria-labelledby="c-makers-t">
+          <div class="chart-head"><h3 id="c-makers-t">Manufacturers (fictional) — share of negative comments</h3></div>
+          <p class="sub">Share of each fictional manufacturer's comments that VADER labels negative. Synthetic data: this pattern was built into the generator for the demo and says nothing about real companies.</p>
+          <div class="chart-box"><canvas id="chart-makers" role="img" aria-label="Manufacturer chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-makers"></div></details>
+        </article>
+        <article class="card" aria-labelledby="c-terms-t">
+          <div class="chart-head">
+            <h3 id="c-terms-t">Top keywords (NLTK FreqDist)</h3>
+            <div class="controls"><label class="visually-hidden" for="terms-mode">Keyword set</label>
+              <select id="terms-mode"><option value="negative">Negative comments</option><option value="overall">All comments</option><option value="positive">Positive comments</option></select></div>
+          </div>
+          <p class="sub" id="c-terms-sub">Token counts after OR normalization and the custom stopword list (negations kept).</p>
+          <div class="chart-box tall"><canvas id="chart-terms" role="img" aria-label="Top keywords chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-terms"></div></details>
+        </article>
+        <article class="card span-2" aria-labelledby="c-coll-t">
+          <div class="chart-head">
+            <h3 id="c-coll-t">Recurring problem phrases (NLTK collocations)</h3>
+            <div class="controls">
+              <label class="visually-hidden" for="coll-n">Phrase length</label>
+              <select id="coll-n"><option value="2">Bigrams</option><option value="3">Trigrams</option></select>
+              <label class="visually-hidden" for="coll-measure">Ranking</label>
+              <select id="coll-measure"><option value="likelihood_ratio">Likelihood ratio</option><option value="pmi">PMI</option></select>
+            </div>
+          </div>
+          <p class="sub" id="c-coll-sub">Phrases from negative comments, frequency filter ≥ 3, ranked by association score; the raw count is shown next to each score.</p>
+          <div class="chart-box tall"><canvas id="chart-colls" role="img" aria-label="Collocations chart"></canvas></div>
+          <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-colls"></div></details>
+          <details class="data-table"><summary>Keyword in context (NLTK concordance)</summary><div id="concordance"></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section id="linguistics" class="block" aria-labelledby="ling-title">
+      <div class="card">
+        <span class="mode-tag build">Build-time · spaCy</span>
+        <h2 id="ling-title" style="margin-top:.5rem">Inside the spaCy pipeline</h2>
+        <p class="sub" id="ling-sub">Pre-rendered with displaCy at build time. spaCy does not run in your browser.</p>
+        <div class="showcase-tabs" id="showcase-tabs" role="group" aria-label="Showcase comments"></div>
+        <div class="grid cols-2">
+          <div>
+            <h3>Entities (EntityRuler before <code>ner</code>)</h3>
+            <div class="displacy-box" id="displacy-ent" aria-live="polite"></div>
+            <h3 style="margin-top:1rem">Dependency parse (first sentence)</h3>
+            <div class="displacy-box dep" id="displacy-dep"></div>
+          </div>
+          <div>
+            <h3>Stock NER vs. OR EntityRuler</h3>
+            <div class="table-scroll" id="ner-compare"></div>
+            <h3 style="margin-top:1rem">Aspect ↔ opinion pairs</h3>
+            <div class="table-scroll" id="aspect-table"></div>
+            <h3 style="margin-top:1rem">Tokens, lemmas, POS, dependencies</h3>
+            <div class="table-scroll" id="token-table"></div>
+          </div>
+        </div>
+        <div class="grid cols-3 block">
+          <div><h3>Pipeline</h3><p class="small" id="pipe-names"></p><div class="table-scroll" id="label-counts"></div></div>
+          <div><h3>Lemmas group issue forms</h3><div class="table-scroll" id="lemma-forms"></div></div>
+          <div><h3>Noun-chunk roots not in the gazetteer</h3><p class="small muted">Candidates for new patterns (spaCy <code>doc.noun_chunks</code>).</p><div class="table-scroll" id="chunk-cands"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" class="block" aria-labelledby="eval-title">
+      <div class="card">
+        <span class="mode-tag build">Build-time · evaluation</span>
+        <h2 id="eval-title" style="margin-top:.5rem">Evaluation</h2>
+        <p class="sub" id="eval-sub"></p>
+        <div class="grid cols-2">
+          <div>
+            <h3>VADER stock vs. VADER + OR lexicon</h3>
+            <div class="chart-box short"><canvas id="chart-eval" role="img" aria-label="Evaluation chart"></canvas></div>
+            <details class="data-table" open><summary>Show data table</summary><div class="table-scroll" id="t-eval"></div></details>
+          </div>
+          <div>
+            <h3>EntityRuler on the team gold set</h3>
+            <div class="table-scroll" id="t-ruler"></div>
+            <h3 style="margin-top:1rem">Confusion matrix (team gold, VADER + OR lexicon)</h3>
+            <div class="table-scroll" id="t-confusion"></div>
+            <p class="small muted" id="eval-notes"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="block" aria-labelledby="explorer-title">
+      <div class="card">
+        <span class="mode-tag build">Build-time results</span>
+        <h2 id="explorer-title" style="margin-top:.5rem">Comment explorer</h2>
+        <p class="sub">Every comment with its pre-computed spaCy entities, issues and aspects, and NLTK sentence scores. Uses the filters above.</p>
+        <div class="filters">
+          <div class="field"><label for="x-search">Search text</label><input type="search" id="x-search" placeholder="e.g. stapler, wet pack, OR 4"></div>
+          <div class="field"><label for="x-sent">Sentiment</label>
+            <select id="x-sent"><option value="">Any sentiment</option><option value="negative">Negative</option><option value="neutral">Neutral</option><option value="positive">Positive</option></select></div>
+          <div class="field"><label for="x-sort">Sort</label>
+            <select id="x-sort"><option value="id">By id</option><option value="neg">Most negative first</option><option value="pos">Most positive first</option></select></div>
+        </div>
+        <div class="active-filters" id="x-chips"></div>
+        <p class="filter-status" id="x-status" aria-live="polite"></p>
+        <ul class="comment-list" id="comment-list"></ul>
+        <div class="pager"><button class="btn small" id="x-prev" type="button">Previous</button><span class="small" id="x-page"></span><button class="btn small" id="x-next" type="button">Next</button></div>
+      </div>
+    </section>
+
+    <!-- ============================ LIVE ============================ -->
+    <section id="live" class="block" aria-labelledby="live-title">
+      <div class="mode-banner live">
+        <span class="mode-tag live">Live in your browser</span>
+        <strong id="live-title">Live in-browser analysis — NLTK via Pyodide; spaCy does not run in the browser, so entities use the spaCy-exported gazetteer</strong>
+        <span class="small">Your text never leaves this page. Pyodide 314.0.8 runs NLTK 3.9.4 in a Web Worker with the same normalization, stopwords, VADER + OR lexicon and gazetteer as the build. There is no dependency parse or statistical NER here: those are build-time spaCy features. First load downloads the Python runtime (several MB).</span>
+      </div>
+      <div class="live-grid">
+        <div class="card">
+          <h3>Analyze a comment</h3>
+          <form id="live-form" onsubmit="return false">
+            <label for="live-text">Comment text</label>
+            <textarea id="live-text" maxlength="2000" placeholder="Type OR feedback, e.g. The Kestrel linear stapler misfired twice in OR 4 and the drapes tore.">The linear stapler misfired twice in OR 4 and the Metz scissors were dull, but the new drapes are great.</textarea>
+            <div class="examples" role="group" aria-label="Example comments">
+              <button type="button" class="chip" data-example="Circular stapler did not fire. Had to open a backup.">Negation</button>
+              <button type="button" class="chip" data-example="Love the Northbeam Surgical gowns but the Bovie pencil overheated AGAIN!!!">Mixed + caps</button>
+              <button type="button" class="chip" data-example="The metzenbalm scissors were sharp and the Kelly clamp felt solid.">Typo (fuzzy)</button>
+              <button type="button" class="chip" data-example="Turnover in OR 7 took 40 min, the major set came up as a wet pack from SPD.">Workflow</button>
+            </div>
+            <p class="small muted">Please do not enter patient information. Nothing is sent to a server.</p>
+            <button class="btn primary" id="live-run" type="submit">Analyze with NLTK</button>
+          </form>
+          <div class="status" id="live-status" role="status" aria-live="polite">Python NLP engine not loaded yet. It loads when you click Analyze.</div>
+        </div>
+        <div class="card" id="live-result" aria-live="polite" aria-labelledby="live-result-t">
+          <h3 id="live-result-t">Result</h3>
+          <p class="muted small" id="live-empty">Results appear here.</p>
+          <div id="live-output" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Data notice.</strong> Synthetic data is for demonstration only and does not reflect any real product's performance. Manufacturer names are fictional. FDA MAUDE reports (when included) are unverified and cannot be used to estimate how often a device malfunctions; this site only reports shares of comments or reports.</p>
+      <p><a href="resources.html">Resources, references &amp; agent team</a> · <a href="https://github.com/lmcrock/NLPFinal">GitHub repository</a> · <span id="footer-versions"></span></p>
+    </div>
+  </footer>
+</body>
+</html>

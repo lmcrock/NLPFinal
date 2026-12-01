@@ -14,6 +14,7 @@ These docs are the shared context for the team of expert agents that will build 
 | 2 | What spaCy does best | [02-spacy.md](02-spacy.md) | **EntityRuler** for INSTRUMENT / SUPPLY / EQUIPMENT / MANUFACTURER, noun chunks, lemmas, and **dependency-based aspect ↔ opinion pairing** |
 | 3 | Dataset | [03-dataset.md](03-dataset.md) | **openFDA MAUDE** device-problem narratives (public domain, CC0) + **seeded synthetic staff feedback** with fictional manufacturers; no PHI |
 | 4 | Netlify architecture | [04-netlify-architecture.md](04-netlify-architecture.md) | **Python NLP at build time → static JSON**, plus a **Pyodide + NLTK** live box in the browser. No Python Functions on Netlify; no spaCy in Pyodide. |
+| 5 | Expert roster | [expert-roster.md](expert-roster.md) | 9 agents (Orchestrator, Meta, NLTK, spaCy, Data, Frontend, Viz, Deploy, QA) with a skills-sharing matrix and build order |
 
 ## Key decisions (summary)
 
@@ -30,7 +31,7 @@ These docs are the shared context for the team of expert agents that will build 
 - VADER lexicon values listed in [01](01-nltk.md) were read from the actual lexicon.
 - **Not executed:** live openFDA API calls (the research sandbox blocks `api.fda.gov`). The data agent should run a `limit=1` smoke test first.
 
-## Suggested agent roles (for the next phase)
+## Suggested agent roles (superseded by [expert-roster.md](expert-roster.md))
 
 | Agent | Owns | Primary docs |
 |---|---|---|

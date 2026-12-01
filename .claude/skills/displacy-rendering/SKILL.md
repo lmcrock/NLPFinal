@@ -13,6 +13,7 @@ metadata:
 ## Rules
 - Render at build time only: `displacy.render(doc, style="ent", page=False, options={"ents": [...], "colors": {...}})` → write `site/data/displacy/<id>.html`. `style="dep"` with `options={"compact": True}` for short sentences only.
 - Colors for custom labels are defined once (shared with the Viz palette, skill `data-visualization`).
+- Dep SVGs get a random id per render, so builds are not byte-identical; `ent` output is deterministic. Prefer `ent` for snapshots/tests.
 - Pick 6–10 showcase comments (mix of sources, entity types, negation) deterministically by id.
 - Frontend inserts the HTML from our own origin into a container (no third-party HTML); wrap in a scrollable box for phone width.
 - Never claim spaCy runs live in the browser; label these panels "pre-computed with spaCy at build time".

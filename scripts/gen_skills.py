@@ -86,6 +86,8 @@ skill("spacy-entity-ruler", "spaCy pipeline, EntityRuler & matchers",
   ["spacy-expert"], ["nltk-expert", "data-engineer", "qa-engineer"], """
   ## Rules
   - `nlp = spacy.load("en_core_web_sm")`; `ruler = nlp.add_pipe("entity_ruler", before="ner", config={"overwrite_ents": True})`; `ruler.from_disk("data/patterns/or_patterns.jsonl")`.
+  - Why `before="ner"`: the stock model tags "a Kelly clamp" as Kelly = PERSON; a ruler after `ner` without `overwrite_ents` can't fix it (verified).
+  - Issue words: match `LEMMA` **or** `LOWER` inflected forms ("jammed" tagged ADJ keeps lemma `jammed`).
   - Labels: `INSTRUMENT`, `SUPPLY`, `EQUIPMENT`, `MANUFACTURER` (+ optional `ISSUE` via `Matcher`). Every pattern has an `id` = canonical item id (read via `ent.ent_id_`).
   - Token patterns on `LOWER`/`LEMMA`; plural-only nouns ("scissors" lemmatizes to "scissor") use `{"LOWER": {"IN": [...]}}`.
   - Large FDA-derived name lists → `PhraseMatcher(nlp.vocab, attr="LOWER")`; resolve overlaps with `spacy.util.filter_spans`.
@@ -119,6 +121,7 @@ skill("displacy-rendering", "displaCy static rendering",
   ## Rules
   - Render at build time only: `displacy.render(doc, style="ent", page=False, options={"ents": [...], "colors": {...}})` → write `site/data/displacy/<id>.html`. `style="dep"` with `options={"compact": True}` for short sentences only.
   - Colors for custom labels are defined once (shared with the Viz palette, skill `data-visualization`).
+  - Dep SVGs get a random id per render, so builds are not byte-identical; `ent` output is deterministic. Prefer `ent` for snapshots/tests.
   - Pick 6–10 showcase comments (mix of sources, entity types, negation) deterministically by id.
   - Frontend inserts the HTML from our own origin into a container (no third-party HTML); wrap in a scrollable box for phone width.
   - Never claim spaCy runs live in the browser; label these panels "pre-computed with spaCy at build time".

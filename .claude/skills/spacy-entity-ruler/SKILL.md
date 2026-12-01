@@ -12,6 +12,8 @@ metadata:
 
 ## Rules
 - `nlp = spacy.load("en_core_web_sm")`; `ruler = nlp.add_pipe("entity_ruler", before="ner", config={"overwrite_ents": True})`; `ruler.from_disk("data/patterns/or_patterns.jsonl")`.
+- Why `before="ner"`: the stock model tags "a Kelly clamp" as Kelly = PERSON; a ruler after `ner` without `overwrite_ents` can't fix it (verified).
+- Issue words: match `LEMMA` **or** `LOWER` inflected forms ("jammed" tagged ADJ keeps lemma `jammed`).
 - Labels: `INSTRUMENT`, `SUPPLY`, `EQUIPMENT`, `MANUFACTURER` (+ optional `ISSUE` via `Matcher`). Every pattern has an `id` = canonical item id (read via `ent.ent_id_`).
 - Token patterns on `LOWER`/`LEMMA`; plural-only nouns ("scissors" lemmatizes to "scissor") use `{"LOWER": {"IN": [...]}}`.
 - Large FDA-derived name lists → `PhraseMatcher(nlp.vocab, attr="LOWER")`; resolve overlaps with `spacy.util.filter_spans`.

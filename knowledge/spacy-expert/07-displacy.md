@@ -61,7 +61,8 @@ Web apps, quoted: "it's not recommended to only wrap and serve the displaCy rend
 - When the `ents` filter excludes a label, those spans are rendered as plain text. This is not an error.
 - Each `dep` SVG gets a random `id` attribute, so the build output is **not byte-identical** between runs. Expect diffs if generated HTML is committed.
 - `serve` blocks the process. Never call it in the Netlify build.
-- The returned HTML contains inline styles but no external CSS, so it can be dropped into a static page. Escape or sanitize the comment text yourself if it can contain markup (*unverified* whether displaCy escapes all HTML characters; test with `<script>` in a fixture).
+- The returned HTML contains inline styles but no external CSS, so it can be dropped into a static page. Verified for `style="ent"`: text is HTML-escaped (`<script>` becomes `&lt;script&gt;`, `&` becomes `&amp;`). Escaping in the `dep` SVG was not tested.
+- A custom label without an entry in `colors` gets the grey default `background: #ddd` (verified).
 - Long sentences make very wide `dep` SVGs. Render per sentence, use `compact=True`, and lower `distance`.
 
 ## Applying this in OR Insight

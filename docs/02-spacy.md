@@ -101,7 +101,7 @@ ISSUE_LEMMAS = {"jam", "misfire", "break", "tear", "leak", "fray", "dull", "crac
 issues = [t.lemma_ for t in doc if t.lemma_.lower() in ISSUE_LEMMAS]
 ```
 
-"jammed", "jamming" and "jams" all count as **jam**, so issue counts are accurate. This beats NLTK's `WordNetLemmatizer`, which needs a POS tag supplied by hand.
+"jammed", "jamming" and "jams" all count as **jam**. **Caveat (verified with sm 3.8.0):** lemmas follow the predicted POS, so "jammed" tagged as an adjective stays `jammed`. Match issue words on `LEMMA` **or** a `LOWER` list of inflected forms, so issue counts are accurate. This beats NLTK's `WordNetLemmatizer`, which needs a POS tag supplied by hand.
 
 ## 5. Dependency parsing: aspect-based sentiment
 

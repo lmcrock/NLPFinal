@@ -82,6 +82,7 @@ async function main() {
     await page.click("#f-reset");
 
     // chart click -> explorer filter (click the first bar of the issues chart)
+    await page.locator("#chart-issues").scrollIntoViewIfNeeded();
     const clicked = await page.evaluate(() => {
       const ch = window.Chart.getChart(document.getElementById("chart-issues"));
       const bar = ch.getDatasetMeta(0).data[0];

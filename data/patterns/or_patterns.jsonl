@@ -112,7 +112,6 @@
 {"id": "mesh", "label": "SUPPLY", "pattern": [{"LOWER": "hernia"}, {"LOWER": "mesh"}]}
 {"id": "mesh", "label": "SUPPLY", "pattern": [{"LOWER": "surgical"}, {"LOWER": "mesh"}]}
 {"id": "metzenbaum_scissors", "label": "INSTRUMENT", "pattern": [{"LOWER": "metz"}, {"LOWER": "scissors"}]}
-{"id": "metzenbaum_scissors", "label": "INSTRUMENT", "pattern": [{"LOWER": "metzenbalm"}, {"LOWER": "scissors"}]}
 {"id": "metzenbaum_scissors", "label": "INSTRUMENT", "pattern": [{"LOWER": "metzenbaum"}, {"LOWER": "scissor"}]}
 {"id": "metzenbaum_scissors", "label": "INSTRUMENT", "pattern": [{"LOWER": "metzenbaum"}, {"LOWER": "scissors"}]}
 {"id": "microscope", "label": "EQUIPMENT", "pattern": [{"LOWER": "surgical"}, {"LOWER": "microscope"}]}

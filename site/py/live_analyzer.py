@@ -15,6 +15,7 @@ gazetteer are passed in as JSON by ``configure()``.
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 
 import nltk
@@ -43,6 +44,7 @@ DOMAIN_STOP = {
     "'s", "'re", "'ve", "'m", "'ll", "'d", "..", "...", "``", "''", "--",
 }
 
+_WORD_RE = re.compile(r"[a-z][a-z0-9_']*")
 _state: dict = {}
 
 
@@ -66,12 +68,14 @@ def configure(lexicon, gazetteer, nltk_data_dir: str | None = None) -> None:
     tuned.lexicon.update({k: float(v) for k, v in lexicon.items()})
     multi = [tuple(k.split(" ")) for k in gazetteer if " " in k]
     single = {k: v for k, v in gazetteer.items() if " " not in k}
+    vocab = sorted({w for k in gazetteer for w in k.split(" ") if w.replace("_", "").isalpha() and len(w) >= 5})
     _state.update(
         stock=stock,
         tuned=tuned,
         lexicon=dict(lexicon),
         gaz={k.replace(" ", "_"): v for k, v in gazetteer.items()},
         single=single,
+        vocab=vocab,
         mwe=MWETokenizer(multi, separator="_"),
     )
     _stopset()
@@ -96,10 +100,50 @@ def base_tokens(text: str) -> list[str]:
     return [t.lower() for t in word_tokenize(normalize(text))]
 
 
-def tokens(text: str) -> list[str]:
-    """Lowercased tokens with gazetteer multi-word expressions joined by '_'."""
+def _max_dist(word: str) -> int:
+    return 1 if len(word) <= 6 else 2
+
+
+def correct(toks: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Fix likely misspellings of gazetteer words with ``nltk.edit_distance``.
+
+    Only tokens of >= 5 letters that are not stopwords, not VADER/OR-lexicon
+    words and not already gazetteer words are considered; a correction needs
+    the same first letter and a unique best candidate within distance 1
+    (<= 6 letters) or 2 (longer words).
+    """
+    vocab, stop, lex = _state["vocab"], _stopset(), _state["tuned"].lexicon
+    vocab_set = set(vocab)
+    out, fixes = [], {}
+    for t in toks:
+        if len(t) < 5 or not t.isalpha() or t in stop or t in lex or t in vocab_set:
+            out.append(t)
+            continue
+        limit = _max_dist(t)
+        best, best_d, tie = None, limit + 1, False
+        for w in vocab:
+            if w[0] != t[0] or abs(len(w) - len(t)) > limit:
+                continue
+            d = edit_distance(t, w, transpositions=True)
+            if d < best_d:
+                best, best_d, tie = w, d, False
+            elif d == best_d:
+                tie = True
+        if best is not None and best_d <= limit and not tie:
+            fixes[t] = best
+            out.append(best)
+        else:
+            out.append(t)
+    return out, fixes
+
+
+def tokens(text: str, fixes: dict | None = None) -> list[str]:
+    """Lowercased tokens, misspellings corrected, gazetteer MWEs joined by '_'."""
     _need()
-    return _state["mwe"].tokenize(base_tokens(text))
+    toks, found = correct(base_tokens(text))
+    if fixes is not None:
+        fixes.update(found)
+    return _state["mwe"].tokenize(toks)
 
 
 def content_tokens(toks: list[str]) -> list[str]:
@@ -109,7 +153,8 @@ def content_tokens(toks: list[str]) -> list[str]:
     for t in toks:
         if t in stop or len(t) < 2:
             continue
-        if t.replace("_", "").isalpha():
+        # words, kept negations ("n't") and joined tokens such as or_room_4 / did_n't_fire
+        if t in KEEP or _WORD_RE.fullmatch(t):
             out.append(t)
     return out
 
@@ -136,37 +181,19 @@ def sentences(text: str) -> list[dict]:
     return out
 
 
-def _fuzzy(tok: str):
-    """Map a misspelled single token to a gazetteer key (edit distance <= 2)."""
-    if len(tok) < 6 or not tok.isalpha():
-        return None
-    best = None
-    for key, val in _state["single"].items():
-        if abs(len(key) - len(tok)) > 2 or key[0] != tok[0] or len(key) < 6:
-            continue
-        d = edit_distance(tok, key)
-        if d <= 2 and (best is None or d < best[0]):
-            best = (d, key, val)
-    return best
-
-
-def tag(toks: list[str]) -> tuple[list[dict], list[dict]]:
+def tag(toks: list[str], fixes: dict | None = None) -> tuple[list[dict], list[dict]]:
     """Gazetteer entity + issue tagging over MWE-merged tokens."""
     _need()
-    gaz, stop, lex = _state["gaz"], _stopset(), _state["tuned"].lexicon
+    gaz = _state["gaz"]
+    corrected = set((fixes or {}).values())
     ents, issues = [], []
     for t in toks:
         hit = gaz.get(t)
-        fuzzy = False
-        if hit is None and t not in stop and t not in lex:
-            f = _fuzzy(t)
-            if f:
-                hit, fuzzy = f[2], True
         if hit is None:
             continue
         label, ident = hit
         rec = {"text": t.replace("_", " "), "label": label, "id": ident}
-        if fuzzy:
+        if any(part in corrected for part in t.split("_")):
             rec["fuzzy"] = True
         (issues if label == "ISSUE" else ents).append(rec)
     return ents, issues
@@ -186,9 +213,10 @@ def lexicon_hits(toks: list[str]) -> list[dict]:
 def analyze_dict(text: str) -> dict:
     """Full NLTK analysis of one comment as a plain dict."""
     _need()
-    toks = tokens(text)
+    fixes: dict[str, str] = {}
+    toks = tokens(text, fixes)
     content = content_tokens(toks)
-    ents, issues = tag(toks)
+    ents, issues = tag(toks, fixes)
     comp = score(text)
     stock_comp = score(text, stock=True)
     return {
@@ -208,6 +236,7 @@ def analyze_dict(text: str) -> dict:
         "entities": ents,
         "issues": issues,
         "lexicon_hits": lexicon_hits(toks),
+        "corrections": [{"from": k, "to": v} for k, v in fixes.items()],
     }
 
 

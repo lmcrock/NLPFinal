@@ -36,7 +36,7 @@ from textnorm import normalize  # noqa: E402
 ITEMS: list[dict] = [
     # INSTRUMENT ------------------------------------------------------------
     {"id": "metzenbaum_scissors", "label": "INSTRUMENT", "name": "Metzenbaum scissors",
-     "variants": ["metzenbaum scissors", "metzenbaum scissor", "metzenbaums", "metzenbaum", "metz scissors", "metz", "metzenbalm scissors"]},
+     "variants": ["metzenbaum scissors", "metzenbaum scissor", "metzenbaums", "metzenbaum", "metz scissors", "metz"]},
     {"id": "mayo_scissors", "label": "INSTRUMENT", "name": "Mayo scissors",
      "variants": ["mayo scissors", "mayo scissor", "mayos"]},
     {"id": "kelly_clamp", "label": "INSTRUMENT", "name": "Kelly clamp",

@@ -67,7 +67,7 @@ The stock model won't tag "Metzenbaum scissors" or "lap sponge". A **gazetteer p
 {"label": "EQUIPMENT",  "pattern": [{"LOWER": "c"}, {"ORTH": "-"}, {"LOWER": "arm"}], "id": "c_arm"}
 {"label": "EQUIPMENT",  "pattern": [{"LOWER": "c-arm"}], "id": "c_arm"}
 {"label": "EQUIPMENT",  "pattern": [{"LOWER": "insufflator"}], "id": "insufflator"}
-{"label": "MANUFACTURER", "pattern": "Northbeam Surgical", "id": "northbeam"}
+{"label": "MANUFACTURER", "pattern": "Synthetic Mfr A", "id": "synthetic_mfr_a"}
 ```
 
 Notes:
@@ -139,14 +139,14 @@ def aspect_opinions(doc):
 
 # Post-filters (needed in practice, see verified output below):
 #  - keep only opinion tokens whose POS is ADJ or VERB and that are NOT inside an entity span
-#    (otherwise "Northbeam Surgical drapes" yields the false pair drapes←Surgical)
+#    (otherwise "Synthetic Mfr A drapes" yields the false pair drapes←Surgical)
 #  - skip light verbs (get, keep, have, make, use, do) as opinions; follow their xcomp instead
 #    ("kept misfiring" → opinion = misfiring)
 #  - drop pairs whose aspect is a pronoun (we, it, they) unless coreference is added
 #
 # Verified with spacy 3.8 + en_core_web_sm 3.8.0 (2026-12-01):
 #  "The clamp was loose and the linear stapler misfired."  → (clamp, loose), (stapler, misfired)
-#  "Love the Northbeam Surgical drapes but the Metzenbaum scissors were dull."
+#  "Love the Synthetic Mfr A drapes but the Metzenbaum scissors were dull."
 #                                                          → (drapes, Love), (scissors, dull)
 #  "We got cheap and flimsy gowns again."                  → (gowns, cheap), (gowns, flimsy)
 #  "The Bovie pencil did not work."                        → (pencil, work, negated=True)

@@ -36,9 +36,9 @@ Verified: with an EntityRuler pattern that has `"id": "c_arm"`, both `ent.ent_id
 - `ent_iob_`: "`B` means the token begins an entity, `I` means it is inside an entity, `O` means it is outside an entity, and `""` means no entity tag is set." Integer `ent_iob`: 3=B, 1=I, 2=O, 0=unset.
 - `ent_type_` is the label string (`""` outside entities). `Token.ent_id_` also exists.
 
-Verified on "Northbeam Surgical sent new Metzenbaum scissors and the C-arm broke on Tuesday." (with our ruler):
+Verified on "Synthetic Mfr A sent new Metzenbaum scissors and the C-arm broke on Tuesday." (with our ruler):
 ```
-Northbeam B MANUFACTURER | Surgical I MANUFACTURER | sent O | ... | C B EQUIPMENT | - I EQUIPMENT | arm I EQUIPMENT | ... | Tuesday B DATE
+Synthetic Mfr A B MANUFACTURER | Surgical I MANUFACTURER | sent O | ... | C B EQUIPMENT | - I EQUIPMENT | arm I EQUIPMENT | ... | Tuesday B DATE
 ```
 
 ### `spacy.explain`

@@ -248,37 +248,37 @@
   }
  },
  "manufacturers": {
-  "aldermoor": {
+  "synthetic_mfr_a": {
    "is_fictional": true,
-   "name": "Aldermoor Healthcare"
+   "name": "Synthetic Mfr A"
   },
-  "bluepeak": {
+  "synthetic_mfr_b": {
    "is_fictional": true,
-   "name": "Bluepeak Supply Co."
+   "name": "Synthetic Mfr B"
   },
-  "corvane": {
+  "synthetic_mfr_c": {
    "is_fictional": true,
-   "name": "Corvane Medical"
+   "name": "Synthetic Mfr C"
   },
-  "halvorsen": {
+  "synthetic_mfr_d": {
    "is_fictional": true,
-   "name": "Halvorsen Instruments"
+   "name": "Synthetic Mfr D"
   },
-  "kestrel": {
+  "synthetic_mfr_e": {
    "is_fictional": true,
-   "name": "Kestrel MedTech"
+   "name": "Synthetic Mfr E"
   },
-  "northbeam": {
+  "synthetic_mfr_f": {
    "is_fictional": true,
-   "name": "Northbeam Surgical"
+   "name": "Synthetic Mfr F"
   },
-  "quillfield": {
+  "synthetic_mfr_g": {
    "is_fictional": true,
-   "name": "Quillfield Labs"
+   "name": "Synthetic Mfr G"
   },
-  "tidewell": {
+  "synthetic_mfr_h": {
    "is_fictional": true,
-   "name": "Tidewell Devices"
+   "name": "Synthetic Mfr H"
   }
  }
 }

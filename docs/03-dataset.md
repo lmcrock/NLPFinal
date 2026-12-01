@@ -105,9 +105,9 @@ Real staff-voice feedback is private. We generate a **reproducible** synthetic s
   "category": "instrument",
   "item": "laparoscopic grasper",
   "item_id": "lap_grasper",
-  "manufacturer": "Kestrel MedTech",
+  "manufacturer": "Synthetic Mfr B",
   "rating": 2,
-  "text": "Kestrel graspers keep slipping on the gallbladder, jaws feel loose. Had to open a second set in OR 6.",
+  "text": "Synthetic Mfr B graspers keep slipping on the gallbladder, jaws feel loose. Had to open a second set in OR 6.",
   "gold_sentiment": "negative",
   "gold_issue": ["slip", "loose"]
 }
@@ -134,7 +134,7 @@ ITEMS = {  # category -> [(item_text, item_id)]
   "equipment":  [("C-arm", "c_arm"), ("insufflator", "insufflator"), ("OR table", "or_table"),
                  ("light source", "light_source"), ("ESU generator", "esu_generator")],
 }
-MAKERS = ["Northbeam Surgical", "Kestrel MedTech", "Halvorsen Instruments", "Bluepeak Supply Co."]  # fictional
+MAKERS = ["Synthetic Mfr A", "Synthetic Mfr B", "Synthetic Mfr C", "Synthetic Mfr D"]  # fictional
 
 NEG = ["The {item} from {maker} {issue} again during a {proc}.",
        "{maker} {item} are {adj_neg}. {extra_neg}",

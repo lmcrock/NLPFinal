@@ -51,93 +51,118 @@ SL_W = [30, 18, 8, 8, 10, 8, 6, 6, 6]
 MAKER_NAMES = [m["name"] for m in MANUFACTURERS]
 SHORT_MAKER = {m["name"]: m["variants"][-1].title() for m in MANUFACTURERS}
 
+# RNG-compatibility constants (internal only; never reach output). The seeded
+# noise step draws per word, so placeholder text must have the same word
+# count and word lengths as the strings the committed dataset was generated
+# with. Text is generated with these, then _rename() rewrites them to
+# "Synthetic Mfr A".."H" before any record is returned. Replaced 2026-12-01.
+_RNG_COMPAT = {
+    "Synthetic Mfr A": ("Northbeam Surgical", "Northbeam"),
+    "Synthetic Mfr B": ("Kestrel MedTech", "Kestrel"),
+    "Synthetic Mfr C": ("Halvorsen Instruments", "Halvorsen"),
+    "Synthetic Mfr D": ("Bluepeak Supply Co.", "Bluepeak"),
+    "Synthetic Mfr E": ("Corvane Medical", "Corvane"),
+    "Synthetic Mfr F": ("Tidewell Devices", "Tidewell"),
+    "Synthetic Mfr G": ("Aldermoor Healthcare", "Aldermoor"),
+    "Synthetic Mfr H": ("Quillfield Labs", "Quillfield"),
+}
+
+
+def _rename(text: str) -> str:
+    """Rewrite RNG-compat placeholders (full names first, then short) to the public names."""
+    for new, (full, _short) in _RNG_COMPAT.items():
+        text = text.replace(full, new)
+    for new, (full, short) in _RNG_COMPAT.items():
+        text = text.replace(full.split(" Supply")[0] if short == "Bluepeak" else short, new)
+    return text
+
 # item_id -> (category, surface forms, issue phrases [(text, issue_id)], positive adjectives, makers, plural?)
 ITEMS = {
     "stapler": ("instrument", ["linear stapler", "circular stapler", "skin stapler", "stapler"],
                 [("misfired", "misfire"), ("jammed halfway through the firing", "jam"), ("did not fire", "misfire"),
                  ("kept misfiring", "misfire"), ("jammed", "jam")],
-                ["reliable", "smooth", "easy to load"], ["Kestrel MedTech", "Northbeam Surgical", "Corvane Medical"], False),
+                ["reliable", "smooth", "easy to load"], ["Synthetic Mfr B", "Synthetic Mfr A", "Synthetic Mfr E"], False),
     "staple_cartridge": ("supply", ["staple reloads", "staple cartridges", "reloads"],
                          [("jammed in the stapler", "jam"), ("{were} back ordered", "backorder"), ("misfired twice", "misfire"),
                           ("came out of the package expired", "expired")],
-                         ["reliable", "consistent", "easy to load"], ["Kestrel MedTech", "Northbeam Surgical"], True),
+                         ["reliable", "consistent", "easy to load"], ["Synthetic Mfr B", "Synthetic Mfr A"], True),
     "metzenbaum_scissors": ("instrument", ["Metzenbaum scissors", "Metz scissors", "Metzenbaums"],
                             [("{were} dull", "dull"), ("came up dull from SPD", "dull"), ("{were} loose at the hinge", "loose"),
                              ("would not cut cleanly", "dull")],
-                            ["sharp", "well balanced", "crisp"], ["Halvorsen Instruments", "Aldermoor Healthcare"], True),
+                            ["sharp", "well balanced", "crisp"], ["Synthetic Mfr C", "Synthetic Mfr G"], True),
     "mayo_scissors": ("instrument", ["Mayo scissors", "Mayos"],
                       [("{were} dull", "dull"), ("had rust spots", "bioburden"), ("{were} loose", "loose")],
-                      ["sharp", "sturdy"], ["Halvorsen Instruments", "Aldermoor Healthcare"], True),
+                      ["sharp", "sturdy"], ["Synthetic Mfr C", "Synthetic Mfr G"], True),
     "kelly_clamp": ("instrument", ["Kelly clamp", "Kelly clamps", "Kellys"],
                     [("would not lock", "loose"), ("{were} missing from the tray", "missing_item"), ("had bioburden in the box lock", "bioburden")],
-                    ["solid", "reliable"], ["Halvorsen Instruments", "Aldermoor Healthcare"], False),
+                    ["solid", "reliable"], ["Synthetic Mfr C", "Synthetic Mfr G"], False),
     "needle_driver": ("instrument", ["needle driver", "needle drivers"],
                       [("kept slipping on the needle", "loose"), ("had worn jaws", "fray"), ("{were} missing from the set", "missing_item")],
-                      ["ergonomic", "precise", "solid"], ["Halvorsen Instruments", "Tidewell Devices"], False),
+                      ["ergonomic", "precise", "solid"], ["Synthetic Mfr C", "Synthetic Mfr F"], False),
     "lap_grasper": ("instrument", ["laparoscopic grasper", "lap graspers", "graspers"],
                     [("kept slipping on the tissue", "loose"), ("had loose jaws", "loose"), ("snapped at the tip", "fray")],
-                    ["precise", "ergonomic"], ["Kestrel MedTech", "Tidewell Devices"], True),
+                    ["precise", "ergonomic"], ["Synthetic Mfr B", "Synthetic Mfr F"], True),
     "esu_pencil": ("instrument", ["Bovie pencil", "Bovie", "cautery pencil"],
                    [("kept cutting out", "malfunction"), ("overheated in my hand", "overheat"), ("stopped working mid case", "malfunction")],
-                   ["reliable", "lightweight"], ["Corvane Medical", "Tidewell Devices"], False),
+                   ["reliable", "lightweight"], ["Synthetic Mfr E", "Synthetic Mfr F"], False),
     "trocar": ("instrument", ["trocar", "5 mm trocar", "trocars"],
                [("leaked gas all case", "leak"), ("would not seat", "loose"), ("seal tore", "tear")],
-               ["smooth", "secure"], ["Kestrel MedTech", "Corvane Medical"], False),
+               ["smooth", "secure"], ["Synthetic Mfr B", "Synthetic Mfr E"], False),
     "deaver_retractor": ("instrument", ["Deaver retractor", "Deavers"],
                          [("{were} missing from the major set", "missing_item"), ("came up with debris on it", "bioburden")],
-                         ["solid", "sturdy"], ["Halvorsen Instruments"], False),
+                         ["solid", "sturdy"], ["Synthetic Mfr C"], False),
     "suture": ("supply", ["3-0 suture", "suture", "2-0 suture"],
                [("kept fraying", "fray"), ("snapped while tying", "fray"), ("{were} back ordered", "backorder"), ("packs were expired", "expired")],
-               ["smooth", "strong"], ["Bluepeak Supply Co.", "Quillfield Labs"], False),
+               ["smooth", "strong"], ["Synthetic Mfr D", "Synthetic Mfr H"], False),
     "gown": ("supply", ["gowns", "surgical gowns", "sterile gowns"],
              [("tore at the sleeve", "tear"), ("ripped at the seam", "tear"), ("{were} too flimsy", "hard_to_use"), ("ran out on second shift", "backorder")],
-             ["comfortable", "durable", "breathable"], ["Bluepeak Supply Co.", "Quillfield Labs", "Aldermoor Healthcare"], True),
+             ["comfortable", "durable", "breathable"], ["Synthetic Mfr D", "Synthetic Mfr H", "Synthetic Mfr G"], True),
     "drape": ("supply", ["drapes", "C-arm drapes", "surgical drapes"],
               [("tore when we opened them", "tear"), ("{were} back ordered", "backorder"), ("had a hole", "tear")],
-              ["durable", "easy to open"], ["Bluepeak Supply Co.", "Northbeam Surgical"], True),
+              ["durable", "easy to open"], ["Synthetic Mfr D", "Synthetic Mfr A"], True),
     "gloves": ("supply", ["gloves", "sterile gloves"],
                [("ripped while gowning", "tear"), ("tore constantly", "tear"), ("ran out in size 7", "backorder")],
-               ["comfortable", "durable"], ["Quillfield Labs", "Bluepeak Supply Co."], True),
+               ["comfortable", "durable"], ["Synthetic Mfr H", "Synthetic Mfr D"], True),
     "lap_sponge": ("supply", ["lap sponges", "lap pads", "Raytecs"],
                    [("{were} short in the count pack", "missing_item"), ("shed lint", "bioburden"), ("{were} back ordered", "backorder")],
-                   ["absorbent", "consistent"], ["Bluepeak Supply Co.", "Quillfield Labs"], True),
+                   ["absorbent", "consistent"], ["Synthetic Mfr D", "Synthetic Mfr H"], True),
     "grounding_pad": ("supply", ["grounding pad", "grounding pads", "Bovie pad"],
                       [("would not stick", "hard_to_use"), ("peeled off mid case", "hard_to_use"), ("alarmed on the generator", "malfunction")],
-                      ["secure", "easy to place"], ["Corvane Medical", "Bluepeak Supply Co."], False),
+                      ["secure", "easy to place"], ["Synthetic Mfr E", "Synthetic Mfr D"], False),
     "specimen_bag": ("supply", ["specimen bag", "endo bags"],
                      [("tore during extraction", "tear"), ("{were} hard to open", "hard_to_use")],
-                     ["sturdy", "easy to deploy"], ["Kestrel MedTech", "Quillfield Labs"], False),
+                     ["sturdy", "easy to deploy"], ["Synthetic Mfr B", "Synthetic Mfr H"], False),
     "foley": ("supply", ["Foley kit", "Foley catheter"],
               [("{were} missing the syringe", "missing_item"), ("leaked at the balloon", "leak"), ("{were} expired", "expired")],
-              ["complete", "easy to use"], ["Quillfield Labs", "Bluepeak Supply Co."], False),
+              ["complete", "easy to use"], ["Synthetic Mfr H", "Synthetic Mfr D"], False),
     "c_arm": ("equipment", ["C-arm"],
               [("kept freezing", "malfunction"), ("showed error codes", "malfunction"), ("{were} delayed from radiology", "delay")],
-              ["crisp", "fast", "reliable"], ["Northbeam Surgical", "Tidewell Devices"], False),
+              ["crisp", "fast", "reliable"], ["Synthetic Mfr A", "Synthetic Mfr F"], False),
     "insufflator": ("equipment", ["insufflator"],
                     [("kept alarming", "malfunction"), ("lost pressure", "leak"), ("shut off mid case", "malfunction")],
-                    ["quiet", "reliable"], ["Kestrel MedTech", "Corvane Medical"], False),
+                    ["quiet", "reliable"], ["Synthetic Mfr B", "Synthetic Mfr E"], False),
     "or_table": ("equipment", ["OR table", "operating table"],
                  [("would not lower", "malfunction"), ("{were} stuck in Trendelenburg", "jam"), ("had frozen bed controls", "malfunction")],
-                 ["stable", "smooth", "easy to position"], ["Northbeam Surgical", "Aldermoor Healthcare"], False),
+                 ["stable", "smooth", "easy to position"], ["Synthetic Mfr A", "Synthetic Mfr G"], False),
     "light_source": ("equipment", ["light source", "light cable"],
                      [("kept flickering", "malfunction"), ("overheated", "overheat")],
-                     ["bright", "reliable"], ["Tidewell Devices", "Corvane Medical"], False),
+                     ["bright", "reliable"], ["Synthetic Mfr F", "Synthetic Mfr E"], False),
     "esu_generator": ("equipment", ["ESU generator", "ESU", "electrosurgical generator"],
                       [("kept alarming", "malfunction"), ("threw error codes", "malfunction"), ("overheated", "overheat")],
-                      ["reliable", "intuitive"], ["Corvane Medical", "Tidewell Devices"], False),
+                      ["reliable", "intuitive"], ["Synthetic Mfr E", "Synthetic Mfr F"], False),
     "camera_tower": ("equipment", ["camera tower", "laparoscopy tower"],
                      [("froze twice", "malfunction"), ("had a flickering image", "malfunction"), ("{were} not set up in time", "delay")],
-                     ["crisp", "reliable"], ["Northbeam Surgical", "Tidewell Devices"], False),
+                     ["crisp", "reliable"], ["Synthetic Mfr A", "Synthetic Mfr F"], False),
     "warming_blanket": ("equipment", ["warming blanket", "warming unit"],
                         [("never got warm", "malfunction"), ("alarmed constantly", "malfunction")],
-                        ["quiet", "effective"], ["Aldermoor Healthcare", "Bluepeak Supply Co."], False),
+                        ["quiet", "effective"], ["Synthetic Mfr G", "Synthetic Mfr D"], False),
     "tourniquet": ("equipment", ["tourniquet", "tourniquet cuff"],
                    [("lost pressure", "leak"), ("leaked air", "leak"), ("kept alarming", "malfunction")],
-                   ["reliable", "accurate"], ["Aldermoor Healthcare", "Northbeam Surgical"], False),
+                   ["reliable", "accurate"], ["Synthetic Mfr G", "Synthetic Mfr A"], False),
     "instrument_tray": ("equipment", ["instrument tray", "major set", "lap set", "tray"],
                         [("came up as a wet pack", "wet_pack"), ("{were} incomplete", "missing_item"), ("had bioburden", "bioburden"),
                          ("arrived late from SPD", "delay")],
-                        ["complete", "well organized"], ["Halvorsen Instruments"], False),
+                        ["complete", "well organized"], ["Synthetic Mfr C"], False),
 }
 ITEM_W = {"stapler": 9, "staple_cartridge": 6, "metzenbaum_scissors": 6, "mayo_scissors": 3, "kelly_clamp": 4,
           "needle_driver": 4, "lap_grasper": 4, "esu_pencil": 5, "trocar": 4, "deaver_retractor": 2, "suture": 6,
@@ -145,7 +170,7 @@ ITEM_W = {"stapler": 9, "staple_cartridge": 6, "metzenbaum_scissors": 6, "mayo_s
           "c_arm": 5, "insufflator": 4, "or_table": 4, "light_source": 3, "esu_generator": 4, "camera_tower": 4,
           "warming_blanket": 2, "tourniquet": 3, "instrument_tray": 8}
 # Fictional pattern for the demo: one maker's items skew toward problems.
-MAKER_NEG_BIAS = {"Kestrel MedTech": 0.12, "Bluepeak Supply Co.": 0.06, "Halvorsen Instruments": -0.06, "Tidewell Devices": -0.08}
+MAKER_NEG_BIAS = {"Synthetic Mfr B": 0.12, "Synthetic Mfr D": 0.06, "Synthetic Mfr C": -0.06, "Synthetic Mfr F": -0.08}
 
 NEG_T = [
     "The {item} from {maker} {issue} again during a {proc}.",
@@ -293,7 +318,7 @@ def make_record(rng: random.Random, idx: int) -> dict:
         issue_txt = issue_txt.format(were=were)
         issue2_txt = issue2_txt.format(were=were2)
         a1, a2 = rng.sample(adj_pos, 2) if len(adj_pos) > 1 else (adj_pos[0], "reliable")
-        maker_txt = maker if rng.random() < 0.7 else SHORT_MAKER[maker]
+        maker_txt = _RNG_COMPAT[maker][0] if rng.random() < 0.7 else _RNG_COMPAT[maker][1]
         slots = dict(item=item_txt, item_cap=_cap(item_txt), item_cap2=_cap(item_txt), Item_word=_cap(item_txt),
                      maker=maker_txt, Maker=maker_txt, issue=issue_txt, issue2=issue2_txt, proc=proc, room=room, n=n,
                      adj_pos=a1, adj_pos2=a2, adj_neg=rng.choice(ADJ_NEG), were=were, it="they" if plural_form else "it", item2=item2,
@@ -357,6 +382,9 @@ def generate(n: int = 1400, seed: int = SEED) -> list[dict]:
         idx += 1
     for i, r in enumerate(out, 1):
         r["id"] = f"SYN-{i:05d}"
+        for k, v in r.items():  # dedup above used RNG-compat text; publish public names
+            if isinstance(v, str):
+                r[k] = _rename(v)
     return out
 
 

@@ -140,14 +140,14 @@ ITEMS: list[dict] = [
 # Fictional manufacturers (synthetic data only). Checked to avoid well-known
 # device-company names; see docs/BUILD-LOG.md for the caveat.
 MANUFACTURERS: list[dict] = [
-    {"id": "northbeam", "name": "Northbeam Surgical", "variants": ["northbeam surgical", "northbeam"]},
-    {"id": "kestrel", "name": "Kestrel MedTech", "variants": ["kestrel medtech", "kestrel"]},
-    {"id": "halvorsen", "name": "Halvorsen Instruments", "variants": ["halvorsen instruments", "halvorsen"]},
-    {"id": "bluepeak", "name": "Bluepeak Supply Co.", "variants": ["bluepeak supply co.", "bluepeak supply co", "bluepeak supply", "bluepeak"]},
-    {"id": "corvane", "name": "Corvane Medical", "variants": ["corvane medical", "corvane"]},
-    {"id": "tidewell", "name": "Tidewell Devices", "variants": ["tidewell devices", "tidewell"]},
-    {"id": "aldermoor", "name": "Aldermoor Healthcare", "variants": ["aldermoor healthcare", "aldermoor"]},
-    {"id": "quillfield", "name": "Quillfield Labs", "variants": ["quillfield labs", "quillfield"]},
+    {"id": "synthetic_mfr_a", "name": "Synthetic Mfr A", "variants": ["synthetic mfr a"]},
+    {"id": "synthetic_mfr_b", "name": "Synthetic Mfr B", "variants": ["synthetic mfr b"]},
+    {"id": "synthetic_mfr_c", "name": "Synthetic Mfr C", "variants": ["synthetic mfr c"]},
+    {"id": "synthetic_mfr_d", "name": "Synthetic Mfr D", "variants": ["synthetic mfr d"]},
+    {"id": "synthetic_mfr_e", "name": "Synthetic Mfr E", "variants": ["synthetic mfr e"]},
+    {"id": "synthetic_mfr_f", "name": "Synthetic Mfr F", "variants": ["synthetic mfr f"]},
+    {"id": "synthetic_mfr_g", "name": "Synthetic Mfr G", "variants": ["synthetic mfr g"]},
+    {"id": "synthetic_mfr_h", "name": "Synthetic Mfr H", "variants": ["synthetic mfr h"]},
 ]
 FICTIONAL_MANUFACTURER_NAMES = [m["name"] for m in MANUFACTURERS]
 

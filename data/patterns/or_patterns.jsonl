@@ -4,8 +4,6 @@
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "3"}, {"LOWER": "-"}, {"LOWER": "0"}, {"LOWER": "suture"}]}
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "4"}, {"LOWER": "-"}, {"LOWER": "0"}, {"LOWER": "suture"}]}
 {"id": "warming_blanket", "label": "EQUIPMENT", "pattern": [{"LOWER": "forced"}, {"LOWER": "-"}, {"LOWER": "air"}, {"LOWER": "warmer"}]}
-{"id": "bluepeak", "label": "MANUFACTURER", "pattern": [{"LOWER": "bluepeak"}, {"LOWER": "supply"}, {"LOWER": "co"}]}
-{"id": "bluepeak", "label": "MANUFACTURER", "pattern": [{"LOWER": "bluepeak"}, {"LOWER": "supply"}, {"LOWER": "co."}]}
 {"id": "c_arm", "label": "EQUIPMENT", "pattern": [{"LOWER": "c"}, {"LOWER": "-"}, {"LOWER": "arm"}]}
 {"id": "c_arm", "label": "EQUIPMENT", "pattern": [{"LOWER": "c"}, {"LOWER": "-"}, {"LOWER": "arms"}]}
 {"id": "scalpel", "label": "INSTRUMENT", "pattern": [{"LOWER": "#"}, {"LOWER": "10"}, {"LOWER": "blade"}]}
@@ -13,18 +11,24 @@
 {"id": "scalpel", "label": "INSTRUMENT", "pattern": [{"LOWER": "#"}, {"LOWER": "15"}, {"LOWER": "blade"}]}
 {"id": "scalpel", "label": "INSTRUMENT", "pattern": [{"LOWER": "#"}, {"LOWER": "15"}, {"LOWER": "blades"}]}
 {"id": "specimen_bag", "label": "SUPPLY", "pattern": [{"LOWER": "specimen"}, {"LOWER": "retrieval"}, {"LOWER": "bag"}]}
+{"id": "synthetic_mfr_a", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "a"}]}
+{"id": "synthetic_mfr_b", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "b"}]}
+{"id": "synthetic_mfr_c", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "c"}]}
+{"id": "synthetic_mfr_d", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "d"}]}
+{"id": "synthetic_mfr_e", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "e"}]}
+{"id": "synthetic_mfr_f", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "f"}]}
+{"id": "synthetic_mfr_g", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "g"}]}
+{"id": "synthetic_mfr_h", "label": "MANUFACTURER", "pattern": [{"LOWER": "synthetic"}, {"LOWER": "mfr"}, {"LOWER": "h"}]}
 {"id": "trocar", "label": "INSTRUMENT", "pattern": [{"LOWER": "12"}, {"LOWER": "mm"}, {"LOWER": "trocar"}]}
 {"id": "trocar", "label": "INSTRUMENT", "pattern": [{"LOWER": "5"}, {"LOWER": "mm"}, {"LOWER": "trocar"}]}
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adson"}, {"LOWER": "forceps"}]}
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adson"}, {"LOWER": "pickups"}]}
-{"id": "aldermoor", "label": "MANUFACTURER", "pattern": [{"LOWER": "aldermoor"}, {"LOWER": "healthcare"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}, {"LOWER": "clamp"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}, {"LOWER": "clamps"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}, {"LOWER": "clamp"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}, {"LOWER": "clamps"}]}
 {"id": "balfour_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "balfour"}, {"LOWER": "retractor"}]}
 {"id": "balfour_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "balfour"}, {"LOWER": "retractors"}]}
-{"id": "bluepeak", "label": "MANUFACTURER", "pattern": [{"LOWER": "bluepeak"}, {"LOWER": "supply"}]}
 {"id": "bone_wax", "label": "SUPPLY", "pattern": [{"LOWER": "bone"}, {"LOWER": "wax"}]}
 {"id": "c_arm", "label": "EQUIPMENT", "pattern": [{"LOWER": "c"}, {"LOWER": "arm"}]}
 {"id": "c_arm", "label": "EQUIPMENT", "pattern": [{"LOWER": "fluoro"}, {"LOWER": "unit"}]}
@@ -36,7 +40,6 @@
 {"id": "clip_applier", "label": "INSTRUMENT", "pattern": [{"LOWER": "clip"}, {"LOWER": "applicator"}]}
 {"id": "clip_applier", "label": "INSTRUMENT", "pattern": [{"LOWER": "clip"}, {"LOWER": "applier"}]}
 {"id": "clip_applier", "label": "INSTRUMENT", "pattern": [{"LOWER": "clip"}, {"LOWER": "appliers"}]}
-{"id": "corvane", "label": "MANUFACTURER", "pattern": [{"LOWER": "corvane"}, {"LOWER": "medical"}]}
 {"id": "deaver_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "deaver"}, {"LOWER": "retractor"}]}
 {"id": "deaver_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "deaver"}, {"LOWER": "retractors"}]}
 {"id": "debakey_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "debakey"}, {"LOWER": "forceps"}]}
@@ -73,7 +76,6 @@
 {"id": "grounding_pad", "label": "SUPPLY", "pattern": [{"LOWER": "dispersive"}, {"LOWER": "pads"}]}
 {"id": "grounding_pad", "label": "SUPPLY", "pattern": [{"LOWER": "grounding"}, {"LOWER": "pad"}]}
 {"id": "grounding_pad", "label": "SUPPLY", "pattern": [{"LOWER": "grounding"}, {"LOWER": "pads"}]}
-{"id": "halvorsen", "label": "MANUFACTURER", "pattern": [{"LOWER": "halvorsen"}, {"LOWER": "instruments"}]}
 {"id": "hemostat", "label": "INSTRUMENT", "pattern": [{"LOWER": "mosquito"}, {"LOWER": "clamp"}]}
 {"id": "hemostat", "label": "INSTRUMENT", "pattern": [{"LOWER": "mosquito"}, {"LOWER": "clamps"}]}
 {"id": "hemostatic_agent", "label": "SUPPLY", "pattern": [{"LOWER": "hemostatic"}, {"LOWER": "agent"}]}
@@ -92,7 +94,6 @@
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kelly"}, {"LOWER": "clamps"}]}
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kelly"}, {"LOWER": "hemostat"}]}
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kelly"}, {"LOWER": "hemostats"}]}
-{"id": "kestrel", "label": "MANUFACTURER", "pattern": [{"LOWER": "kestrel"}, {"LOWER": "medtech"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "lap"}, {"LOWER": "grasper"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "lap"}, {"LOWER": "graspers"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "laparoscopic"}, {"LOWER": "grasper"}]}
@@ -121,13 +122,11 @@
 {"id": "needle_driver", "label": "INSTRUMENT", "pattern": [{"LOWER": "needle"}, {"LOWER": "drivers"}]}
 {"id": "needle_driver", "label": "INSTRUMENT", "pattern": [{"LOWER": "needle"}, {"LOWER": "holder"}]}
 {"id": "needle_driver", "label": "INSTRUMENT", "pattern": [{"LOWER": "needle"}, {"LOWER": "holders"}]}
-{"id": "northbeam", "label": "MANUFACTURER", "pattern": [{"LOWER": "northbeam"}, {"LOWER": "surgical"}]}
 {"id": "or_table", "label": "EQUIPMENT", "pattern": [{"LOWER": "bed"}, {"LOWER": "controls"}]}
 {"id": "or_table", "label": "EQUIPMENT", "pattern": [{"LOWER": "operating"}, {"LOWER": "table"}]}
 {"id": "or_table", "label": "EQUIPMENT", "pattern": [{"LOWER": "operating"}, {"LOWER": "tables"}]}
 {"id": "or_table", "label": "EQUIPMENT", "pattern": [{"ORTH": {"IN": ["OR", "Or"]}}, {"LOWER": "table"}]}
 {"id": "or_table", "label": "EQUIPMENT", "pattern": [{"ORTH": {"IN": ["OR", "Or"]}}, {"LOWER": "tables"}]}
-{"id": "quillfield", "label": "MANUFACTURER", "pattern": [{"LOWER": "quillfield"}, {"LOWER": "labs"}]}
 {"id": "richardson_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "rich"}, {"LOWER": "retractor"}]}
 {"id": "richardson_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "richardson"}, {"LOWER": "retractor"}]}
 {"id": "richardson_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "richardson"}, {"LOWER": "retractors"}]}
@@ -164,7 +163,6 @@
 {"id": "surgical_robot", "label": "EQUIPMENT", "pattern": [{"LOWER": "surgical"}, {"LOWER": "robot"}]}
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "suture"}, {"LOWER": "pack"}]}
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "suture"}, {"LOWER": "packs"}]}
-{"id": "tidewell", "label": "MANUFACTURER", "pattern": [{"LOWER": "tidewell"}, {"LOWER": "devices"}]}
 {"id": "tourniquet", "label": "EQUIPMENT", "pattern": [{"LOWER": "tourniquet"}, {"LOWER": "cuff"}]}
 {"id": "tourniquet", "label": "EQUIPMENT", "pattern": [{"LOWER": "tourniquet"}, {"LOWER": "machine"}]}
 {"id": "trocar", "label": "INSTRUMENT", "pattern": [{"LOWER": "port"}, {"LOWER": "trocar"}]}
@@ -178,14 +176,11 @@
 {"id": "yankauer", "label": "INSTRUMENT", "pattern": [{"LOWER": "yankauer"}, {"LOWER": "suction"}]}
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adson"}]}
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adsons"}]}
-{"id": "aldermoor", "label": "MANUFACTURER", "pattern": [{"LOWER": "aldermoor"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcocks"}]}
 {"id": "balfour_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "balfour"}]}
-{"id": "bluepeak", "label": "MANUFACTURER", "pattern": [{"LOWER": "bluepeak"}]}
 {"id": "camera_tower", "label": "EQUIPMENT", "pattern": [{"LOWER": "camera"}]}
-{"id": "corvane", "label": "MANUFACTURER", "pattern": [{"LOWER": "corvane"}]}
 {"id": "deaver_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "deaver"}]}
 {"id": "deaver_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "deavers"}]}
 {"id": "debakey_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "debakey"}]}
@@ -200,7 +195,6 @@
 {"id": "gloves", "label": "SUPPLY", "pattern": [{"LOWER": "gloves"}]}
 {"id": "gown", "label": "SUPPLY", "pattern": [{"LOWER": "gown"}]}
 {"id": "gown", "label": "SUPPLY", "pattern": [{"LOWER": "gowns"}]}
-{"id": "halvorsen", "label": "MANUFACTURER", "pattern": [{"LOWER": "halvorsen"}]}
 {"id": "headlight", "label": "EQUIPMENT", "pattern": [{"LOWER": "headlamp"}]}
 {"id": "headlight", "label": "EQUIPMENT", "pattern": [{"LOWER": "headlamps"}]}
 {"id": "headlight", "label": "EQUIPMENT", "pattern": [{"LOWER": "headlight"}]}
@@ -214,7 +208,6 @@
 {"id": "insufflator", "label": "EQUIPMENT", "pattern": [{"LOWER": "insufflators"}]}
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kelly"}]}
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kellys"}]}
-{"id": "kestrel", "label": "MANUFACTURER", "pattern": [{"LOWER": "kestrel"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "grasper"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "graspers"}]}
 {"id": "lap_sponge", "label": "SUPPLY", "pattern": [{"LOWER": "raytec"}]}
@@ -228,8 +221,6 @@
 {"id": "microscope", "label": "EQUIPMENT", "pattern": [{"LOWER": "microscopes"}]}
 {"id": "monitor", "label": "EQUIPMENT", "pattern": [{"LOWER": "monitor"}]}
 {"id": "monitor", "label": "EQUIPMENT", "pattern": [{"LOWER": "monitors"}]}
-{"id": "northbeam", "label": "MANUFACTURER", "pattern": [{"LOWER": "northbeam"}]}
-{"id": "quillfield", "label": "MANUFACTURER", "pattern": [{"LOWER": "quillfield"}]}
 {"id": "richardson_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "richardsons"}]}
 {"id": "scalpel", "label": "INSTRUMENT", "pattern": [{"LOWER": "scalpel"}]}
 {"id": "scalpel", "label": "INSTRUMENT", "pattern": [{"LOWER": "scalpels"}]}
@@ -244,7 +235,6 @@
 {"id": "surgical_robot", "label": "EQUIPMENT", "pattern": [{"LOWER": "robot"}]}
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "suture"}]}
 {"id": "suture", "label": "SUPPLY", "pattern": [{"LOWER": "sutures"}]}
-{"id": "tidewell", "label": "MANUFACTURER", "pattern": [{"LOWER": "tidewell"}]}
 {"id": "tourniquet", "label": "EQUIPMENT", "pattern": [{"LOWER": "tourniquet"}]}
 {"id": "tourniquet", "label": "EQUIPMENT", "pattern": [{"LOWER": "tourniquets"}]}
 {"id": "trocar", "label": "INSTRUMENT", "pattern": [{"LOWER": "trocar"}]}

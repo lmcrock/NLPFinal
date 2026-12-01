@@ -31,7 +31,7 @@ def test_scissors_lemma_and_plural_pattern(nlp):
 @pytest.mark.parametrize("text,span,label,eid", [
     ("The C-arm froze.", "C-arm", "EQUIPMENT", "c_arm"),
     ("Staple reloads were back ordered.", "Staple reloads", "SUPPLY", "staple_cartridge"),
-    ("Northbeam Surgical gowns tore.", "Northbeam Surgical", "MANUFACTURER", "northbeam"),
+    ("Synthetic Mfr A gowns tore.", "Synthetic Mfr A", "MANUFACTURER", "synthetic_mfr_a"),
     ("The OR table would not lower.", "OR table", "EQUIPMENT", "or_table"),
     ("Bovie pencil overheated.", "Bovie pencil", "INSTRUMENT", "esu_pencil"),
 ])
@@ -60,7 +60,7 @@ def pairs(nlp, text):
 def test_verified_aspect_pairs(analyzer, nlp):
     p = pairs(nlp, "The clamp was loose and the linear stapler misfired.")
     assert ("the clamp", "loose", False) in p and ("linear stapler", "misfired", False) in p
-    p = pairs(nlp, "Love the Northbeam Surgical drapes but the Metzenbaum scissors were dull.")
+    p = pairs(nlp, "Love the Synthetic Mfr A drapes but the Metzenbaum scissors were dull.")
     assert ("drapes", "love", False) in p and ("metzenbaum scissors", "dull", False) in p
     assert not any(o == "surgical" for _, o, _ in p)  # no opinion inside an entity span
     p = pairs(nlp, "We got cheap and flimsy gowns again.")

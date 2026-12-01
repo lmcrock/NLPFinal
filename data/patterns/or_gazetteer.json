@@ -31,14 +31,6 @@
   "ISSUE",
   "malfunction"
  ],
- "aldermoor": [
-  "MANUFACTURER",
-  "aldermoor"
- ],
- "aldermoor healthcare": [
-  "MANUFACTURER",
-  "aldermoor"
- ],
  "allis": [
   "INSTRUMENT",
   "allis_clamp"
@@ -118,22 +110,6 @@
  "bioburden": [
   "ISSUE",
   "bioburden"
- ],
- "bluepeak": [
-  "MANUFACTURER",
-  "bluepeak"
- ],
- "bluepeak supply": [
-  "MANUFACTURER",
-  "bluepeak"
- ],
- "bluepeak supply co": [
-  "MANUFACTURER",
-  "bluepeak"
- ],
- "bluepeak supply co .": [
-  "MANUFACTURER",
-  "bluepeak"
  ],
  "blunt": [
   "ISSUE",
@@ -274,14 +250,6 @@
  "contamination": [
   "ISSUE",
   "bioburden"
- ],
- "corvane": [
-  "MANUFACTURER",
-  "corvane"
- ],
- "corvane medical": [
-  "MANUFACTURER",
-  "corvane"
  ],
  "cumbersome": [
   "ISSUE",
@@ -539,14 +507,6 @@
   "SUPPLY",
   "grounding_pad"
  ],
- "halvorsen": [
-  "MANUFACTURER",
-  "halvorsen"
- ],
- "halvorsen instruments": [
-  "MANUFACTURER",
-  "halvorsen"
- ],
  "hard to load": [
   "ISSUE",
   "hard_to_use"
@@ -690,14 +650,6 @@
  "kept alarming": [
   "ISSUE",
   "malfunction"
- ],
- "kestrel": [
-  "MANUFACTURER",
-  "kestrel"
- ],
- "kestrel medtech": [
-  "MANUFACTURER",
-  "kestrel"
  ],
  "knife blade": [
   "INSTRUMENT",
@@ -935,14 +887,6 @@
   "INSTRUMENT",
   "scalpel"
  ],
- "northbeam": [
-  "MANUFACTURER",
-  "northbeam"
- ],
- "northbeam surgical": [
-  "MANUFACTURER",
-  "northbeam"
- ],
  "not in the tray": [
   "ISSUE",
   "missing_item"
@@ -1010,14 +954,6 @@
  "prep sticks": [
   "SUPPLY",
   "skin_prep"
- ],
- "quillfield": [
-  "MANUFACTURER",
-  "quillfield"
- ],
- "quillfield labs": [
-  "MANUFACTURER",
-  "quillfield"
  ],
  "ran out": [
   "ISSUE",
@@ -1299,6 +1235,38 @@
   "SUPPLY",
   "suture"
  ],
+ "synthetic mfr a": [
+  "MANUFACTURER",
+  "synthetic_mfr_a"
+ ],
+ "synthetic mfr b": [
+  "MANUFACTURER",
+  "synthetic_mfr_b"
+ ],
+ "synthetic mfr c": [
+  "MANUFACTURER",
+  "synthetic_mfr_c"
+ ],
+ "synthetic mfr d": [
+  "MANUFACTURER",
+  "synthetic_mfr_d"
+ ],
+ "synthetic mfr e": [
+  "MANUFACTURER",
+  "synthetic_mfr_e"
+ ],
+ "synthetic mfr f": [
+  "MANUFACTURER",
+  "synthetic_mfr_f"
+ ],
+ "synthetic mfr g": [
+  "MANUFACTURER",
+  "synthetic_mfr_g"
+ ],
+ "synthetic mfr h": [
+  "MANUFACTURER",
+  "synthetic_mfr_h"
+ ],
  "tear": [
   "ISSUE",
   "tear"
@@ -1310,14 +1278,6 @@
  "tears": [
   "ISSUE",
   "tear"
- ],
- "tidewell": [
-  "MANUFACTURER",
-  "tidewell"
- ],
- "tidewell devices": [
-  "MANUFACTURER",
-  "tidewell"
  ],
  "too hot": [
   "ISSUE",

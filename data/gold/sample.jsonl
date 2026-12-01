@@ -1,20 +1,20 @@
 {"category": "supply", "id": "SYN-00001", "source": "synthetic", "text": "Had to swap the reloads mid bowel resection because they jammed in the stapler. That cost us 15 minutes."}
 {"category": "equipment", "id": "SYN-00035", "source": "synthetic", "text": "Insufflator kept alarming AGAIN!!! Not acceptable."}
 {"category": "supply", "id": "SYN-00039", "source": "synthetic", "text": "Had to swap the gowns mid craniotomy because they were too flimsy. That cost us 15 minutes."}
-{"category": "supply", "id": "SYN-00043", "source": "synthetic", "text": "Love the Bluepeak Supply Co. sterile gowns but the trocar leaked gas all case."}
+{"category": "supply", "id": "SYN-00043", "source": "synthetic", "text": "Love the Synthetic Mfr D sterile gowns but the trocar leaked gas all case."}
 {"category": "instrument", "id": "SYN-00057", "source": "synthetic", "text": "The lap graspers were precise, but the light source kept flickering."}
-{"category": "equipment", "id": "SYN-00066", "source": "synthetic", "text": "Love the Corvane Medical ESU generator but the Kellys would not lock."}
+{"category": "equipment", "id": "SYN-00066", "source": "synthetic", "text": "Love the Synthetic Mfr E ESU generator but the Kellys would not lock."}
 {"category": "equipment", "id": "SYN-00087", "source": "synthetic", "text": "ESU generator was intuitive and reliable. Would like to keep this vendor."}
 {"category": "equipment", "id": "SYN-00093", "source": "synthetic", "text": "ESU generator threw error codes."}
 {"category": "instrument", "id": "SYN-00094", "source": "synthetic", "text": "The needle driver was precise, but the Mayo scissors were loose."}
-{"category": "instrument", "id": "SYN-00103", "source": "synthetic", "text": "Northbeam Surgical linear stapler misfired. Had to open a backup."}
+{"category": "instrument", "id": "SYN-00103", "source": "synthetic", "text": "Synthetic Mfr A linear stapler misfired. Had to open a backup."}
 {"category": "workflow", "id": "SYN-00106", "source": "synthetic", "text": "Preference cards for orthopedics are being updated this month."}
 {"category": "equipment", "id": "SYN-00115", "source": "synthetic", "text": "Kudos to SPD, the laparoscopy tower came up clean and complete for the ORIF."}
 {"category": "supply", "id": "SYN-00116", "source": "synthetic", "text": "Kudos to SPD, the specimen bag came up clean and complete for the appendectomy."}
 {"category": "supply", "id": "SYN-00121", "source": "synthetic", "text": "Third time this week the C-arm drapes had a hole. Can we switch vendors?"}
 {"category": "supply", "id": "SYN-00124", "source": "synthetic", "text": "3-0 suture was back ordered."}
 {"category": "instrument", "id": "SYN-00129", "source": "synthetic", "text": "Circular stapler?? misfired."}
-{"category": "supply", "id": "SYN-00138", "source": "synthetic", "text": "The endo bags for the hernia repair were pulled from the Quillfield Labs shipment."}
+{"category": "supply", "id": "SYN-00138", "source": "synthetic", "text": "The endo bags for the hernia repair were pulled from the Synthetic Mfr H shipment."}
 {"category": "supply", "id": "SYN-00149", "source": "synthetic", "text": "Had to swap the 2-0 suture mid CABG because it was back ordered. That cost us 40 minutes."}
 {"category": "equipment", "id": "SYN-00161", "source": "synthetic", "text": "Please stock more laparoscopy tower in OR 8 for tomorrow's hernia repair."}
 {"category": "instrument", "id": "SYN-00167", "source": "synthetic", "text": "The linear stapler worked perfectly in OR 1, big improvement over the old ones."}
@@ -23,19 +23,19 @@
 {"category": "supply", "id": "SYN-00180", "source": "synthetic", "text": "Sterile gowns tore at the sleeve."}
 {"category": "supply", "id": "SYN-00181", "source": "synthetic", "text": "Not happy with the grounding pads, they alarmed on the generator during the hernia repair."}
 {"category": "equipment", "id": "SYN-00185", "source": "synthetic", "text": "Third time this week the light cable overheated. Can we switch vendors?"}
-{"category": "instrument", "id": "SYN-00188", "source": "synthetic", "text": "Tidewell Devices Bovie pencil stopped working mid case. Please look into this."}
+{"category": "instrument", "id": "SYN-00188", "source": "synthetic", "text": "Synthetic Mfr F Bovie pencil stopped working mid case. Please look into this."}
 {"category": "workflow", "id": "SYN-00196", "source": "synthetic", "text": "Huddle moved to 0715 starting Monday for all general surgery rooms."}
 {"category": "supply", "id": "SYN-00197", "source": "synthetic", "text": "During the abdominoplasty the drapes tore when we opened them and we had to open a second one."}
 {"category": "supply", "id": "SYN-00201", "source": "synthetic", "text": "During the shoulder scope the grounding pads alarmed on the generator and we had to open a second one."}
 {"category": "instrument", "id": "SYN-00206", "source": "synthetic", "text": "Metzenbaums were sharp, though setup takes way too long."}
-{"category": "instrument", "id": "SYN-00207", "source": "synthetic", "text": "The Deaver retractor for the bowel resection was pulled from the Halvorsen shipment."}
+{"category": "instrument", "id": "SYN-00207", "source": "synthetic", "text": "The Deaver retractor for the bowel resection was pulled from the Synthetic Mfr C shipment."}
 {"category": "instrument", "id": "SYN-00209", "source": "synthetic", "text": "The needle drivers were solid, but the grounding pad would not stick."}
 {"category": "equipment", "id": "SYN-00221", "source": "synthetic", "text": "C-arm was delayed from radiology again!!"}
 {"category": "instrument", "id": "SYN-00237", "source": "synthetic", "text": "Not happy with the Metzenbaum scissors, they were dull during the C-section."}
 {"category": "equipment", "id": "SYN-00240", "source": "synthetic", "text": "Tray was complete, though setup takes way too long."}
 {"category": "supply", "id": "SYN-00243", "source": "synthetic", "text": "The sterile gloves worked perfectly in OR 11, big improvement over the old ones."}
-{"category": "instrument", "id": "SYN-00248", "source": "synthetic", "text": "Switched to the Tidewell Devices Bovie pencil for lap chole cases starting this week."}
-{"category": "equipment", "id": "SYN-00254", "source": "synthetic", "text": "Switched to the Tidewell Devices light source for appendectomy cases starting this week."}
+{"category": "instrument", "id": "SYN-00248", "source": "synthetic", "text": "Switched to the Synthetic Mfr F Bovie pencil for lap chole cases starting this week."}
+{"category": "equipment", "id": "SYN-00254", "source": "synthetic", "text": "Switched to the Synthetic Mfr F light source for appendectomy cases starting this week."}
 {"category": "instrument", "id": "SYN-00257", "source": "synthetic", "text": "The circular stapler worked perfectly in OR 7, big improvement over the old ones."}
 {"category": "workflow", "id": "SYN-00264", "source": "synthetic", "text": "The new pick list process made the TKA setup smooth."}
 {"category": "equipment", "id": "SYN-00271", "source": "synthetic", "text": "During the appednectomy the warming blanket alarmed constantly and we had to open a second one."}
@@ -43,22 +43,22 @@
 {"category": "equipment", "id": "SYN-00289", "source": "synthetic", "text": "Reminder that the instrument tray was now stored in the core near OR 4."}
 {"category": "equipment", "id": "SYN-00303", "source": "synthetic", "text": "Not happy with the operating table, it was stuck in Trendelenburg during the AAA repair."}
 {"category": "equipment", "id": "SYN-00307", "source": "synthetic", "text": "The operating table was fine, but the light source kept flickering during the breast reconstruction."}
-{"category": "instrument", "id": "SYN-00313", "source": "synthetic", "text": "Hnestly the Kestrel trocar are clunky. Trocar leaked gas all case twice today."}
-{"category": "supply", "id": "SYN-00354", "source": "synthetic", "text": "The Bluepeak Supply Co. gloves were excellent today, very durable."}
+{"category": "instrument", "id": "SYN-00313", "source": "synthetic", "text": "Hnestly the Synthetic Mfr B trocar are clunky. Trocar leaked gas all case twice today."}
+{"category": "supply", "id": "SYN-00354", "source": "synthetic", "text": "The Synthetic Mfr D gloves were excellent today, very durable."}
 {"category": "supply", "id": "SYN-00359", "source": "synthetic", "text": "Reminder that the grounding pad was now stored in the core near OR 2."}
 {"category": "workflow", "id": "SYN-00380", "source": "synthetic", "text": "We waited 10 minutes for anesthesia to get the room ready, turnover is way too slow."}
 {"category": "equipment", "id": "SYN-00384", "source": "synthetic", "text": "No complaints about the instrument tray, complete and easy to use."}
 {"category": "equipment", "id": "SYN-00399", "source": "synthetic", "text": "The electrosurgical generator was fine, but the gowns ripped at the seam during the ORIF."}
-{"category": "instrument", "id": "SYN-00402", "source": "synthetic", "text": "The Tidewell laparoscopic grasper was excellent today, very precise."}
-{"category": "supply", "id": "SYN-00453", "source": "synthetic", "text": "The Kestrel MedTech staple reloads were excellent today, very easy to load."}
-{"category": "supply", "id": "SYN-00456", "source": "synthetic", "text": "The 3-0 suture from Bluepeak Supply Co. packs were expired again during a shoulder scope."}
+{"category": "instrument", "id": "SYN-00402", "source": "synthetic", "text": "The Synthetic Mfr F laparoscopic grasper was excellent today, very precise."}
+{"category": "supply", "id": "SYN-00453", "source": "synthetic", "text": "The Synthetic Mfr B staple reloads were excellent today, very easy to load."}
+{"category": "supply", "id": "SYN-00456", "source": "synthetic", "text": "The 3-0 suture from Synthetic Mfr D packs were expired again during a shoulder scope."}
 {"category": "instrument", "id": "SYN-00460", "source": "synthetic", "text": "Not happy with the circular stapler, it did not fire during the TKA."}
 {"category": "instrument", "id": "SYN-00473", "source": "synthetic", "text": "Laparoscopic grasper was precise, though setup takes way too long."}
 {"category": "equipment", "id": "SYN-00498", "source": "synthetic", "text": "C-arm was fast and reliable. Would like to keep this vendor."}
 {"category": "supply", "id": "SYN-00504", "source": "synthetic", "text": "2-0 suture snapped while tying."}
 {"category": "workflow", "id": "SYN-00505", "source": "synthetic", "text": "We waited 12 minutes for anesthesia to get the room ready, turnover is way too slow."}
 {"category": "workflow", "id": "SYN-00527", "source": "synthetic", "text": "Room 10 sat empty for 45 minutes waiting on housekeeping."}
-{"category": "instrument", "id": "SYN-00553", "source": "synthetic", "text": "The Halvorsen Instruments Metzenbaums were excellent today, very sharp."}
+{"category": "instrument", "id": "SYN-00553", "source": "synthetic", "text": "The Synthetic Mfr C Metzenbaums were excellent today, very sharp."}
 {"category": "instrument", "id": "SYN-00556", "source": "synthetic", "text": "From SPD: Had to swap the circular stapler mid CABG because it misfired. That cost us 25 minutes."}
 {"category": "equipment", "id": "SYN-00571", "source": "synthetic", "text": "The laparoscopy tower was fine, but the 2-0 suture packs were expired during the THA."}
 {"category": "workflow", "id": "SYN-00585", "source": "synthetic", "text": "Turnover in OR 5 took 5 min because we waited on SPD again."}
@@ -71,22 +71,22 @@
 {"category": "instrument", "id": "SYN-00677", "source": "synthetic", "text": "Metzenbaums?? were loose at the hinge."}
 {"category": "equipment", "id": "SYN-00687", "source": "synthetic", "text": "C-arm kept freezing."}
 {"category": "equipment", "id": "SYN-00690", "source": "synthetic", "text": "Operating table had frozen bed controls in OR 9. Had to open a backup."}
-{"category": "supply", "id": "SYN-00699", "source": "synthetic", "text": "Love the Northbeam surgical drapes but the Deavers were missing from the major set."}
-{"category": "supply", "id": "SYN-00719", "source": "synthetic", "text": "Good surgical drapes overall, but Bluepeak Supply Co. needs better packaging, two packs were open."}
+{"category": "supply", "id": "SYN-00699", "source": "synthetic", "text": "Love the Synthetic Mfr A surgical drapes but the Deavers were missing from the major set."}
+{"category": "supply", "id": "SYN-00719", "source": "synthetic", "text": "Good surgical drapes overall, but Synthetic Mfr D needs better packaging, two packs were open."}
 {"category": "instrument", "id": "SYN-00720", "source": "synthetic", "text": "Needle driver was missing from the set in OR 10. Not acceptable."}
-{"category": "supply", "id": "SYN-00721", "source": "synthetic", "text": "The 2-0 suture from Quillfield Labs was back ordered again during a spinal fusion."}
+{"category": "supply", "id": "SYN-00721", "source": "synthetic", "text": "The 2-0 suture from Synthetic Mfr H was back ordered again during a spinal fusion."}
 {"category": "supply", "id": "SYN-00731", "source": "synthetic", "text": "The Foley catheter was easy to use, but the Kelly clamp would not lock."}
 {"category": "equipment", "id": "SYN-00738", "source": "synthetic", "text": "Third time this week the light source kept flickering. Can we switch vendors?"}
 {"category": "equipment", "id": "SYN-00742", "source": "synthetic", "text": "Kudos to SPD, the tourniquet came up clean and complete for the hernia repair."}
 {"category": "equipment", "id": "SYN-00748", "source": "synthetic", "text": "Laparoscopy tower was reliable and crisp. Would like to keep this vendor."}
 {"category": "supply", "id": "SYN-00775", "source": "synthetic", "text": "Third time this week the 2-0 suture was back ordered. Can we switch vendors?"}
 {"category": "supply", "id": "SYN-00778", "source": "synthetic", "text": "The surgical gowns were comfortable, but the cautery pencil stopped working mid case."}
-{"category": "instrument", "id": "SYN-00791", "source": "synthetic", "text": "The needle drivers from Tidewell had worn jaws again during a lap chole."}
-{"category": "instrument", "id": "SYN-00794", "source": "synthetic", "text": "The 5 mm trocar from Kestrel would not seat again during a hernia repair."}
+{"category": "instrument", "id": "SYN-00791", "source": "synthetic", "text": "The needle drivers from Synthetic Mfr F had worn jaws again during a lap chole."}
+{"category": "instrument", "id": "SYN-00794", "source": "synthetic", "text": "The 5 mm trocar from Synthetic Mfr B would not seat again during a hernia repair."}
 {"category": "instrument", "id": "SYN-00803", "source": "synthetic", "text": "Remminder that the laparoscopic grasper was now stored in the core near OR 1."}
-{"category": "supply", "id": "SYN-00816", "source": "synthetic", "text": "Quillfield Labs Raytecs were absorbent for the whole valve replacement. Great job materials team!"}
-{"category": "equipment", "id": "SYN-00826", "source": "synthetic", "text": "Honestly the Aldermoor operating table are unreliable. Operating table was stuck in Trendelenburg twice today."}
-{"category": "equipment", "id": "SYN-00828", "source": "synthetic", "text": "Honestly the Halvorsen Instruments tray are hard to load. Tray arrived late from SPD twice today."}
+{"category": "supply", "id": "SYN-00816", "source": "synthetic", "text": "Synthetic Mfr H Raytecs were absorbent for the whole valve replacement. Great job materials team!"}
+{"category": "equipment", "id": "SYN-00826", "source": "synthetic", "text": "Honestly the Synthetic Mfr G operating table are unreliable. Operating table was stuck in Trendelenburg twice today."}
+{"category": "equipment", "id": "SYN-00828", "source": "synthetic", "text": "Honestly the Synthetic Mfr C tray are hard to load. Tray arrived late from SPD twice today."}
 {"category": "supply", "id": "SYN-00834", "source": "synthetic", "text": "Third time this week the endo bags were hard to open. Can we switch vendors?"}
 {"category": "supply", "id": "SYN-00842", "source": "synthetic", "text": "Ugh, staple cartridges jammed in the stapler."}
 {"category": "workflow", "id": "SYN-00848", "source": "synthetic", "text": "Huddle moved to 0715 starting Monday for all ent rooms."}
@@ -98,24 +98,24 @@
 {"category": "supply", "id": "SYN-00904", "source": "synthetic", "text": "During the nephrecctomy the lap sponges were back ordered and we had to open a second one."}
 {"category": "supply", "id": "SYN-00905", "source": "synthetic", "text": "Reminder that the specimen bag was now stored in the core near OR 2."}
 {"category": "equipment", "id": "SYN-00926", "source": "synthetic", "text": "Warming unit was effective and quiet. Would like to keep this vendor."}
-{"category": "supply", "id": "SYN-00930", "source": "synthetic", "text": "The Northbeam Surgical surgical drapes were excellent today, very easy to open."}
+{"category": "supply", "id": "SYN-00930", "source": "synthetic", "text": "The Synthetic Mfr A surgical drapes were excellent today, very easy to open."}
 {"category": "instrument", "id": "SYN-00937", "source": "synthetic", "text": "Please stock more Metzenbaums in OR 12 for tomorrow's carotid endarterectomy."}
 {"category": "supply", "id": "SYN-00947", "source": "synthetic", "text": "Suture snapped while tying AGAIN!!! Surgeon was not happy."}
-{"category": "equipment", "id": "SYN-00953", "source": "synthetic", "text": "The major set for the AAA repair was pulled from the Halvorsen Instruments shipment."}
+{"category": "equipment", "id": "SYN-00953", "source": "synthetic", "text": "The major set for the AAA repair was pulled from the Synthetic Mfr C shipment."}
 {"category": "equipment", "id": "SYN-00958", "source": "synthetic", "text": "During the shoulder scope the insufflator kept alarming and we had to open a second one."}
-{"category": "instrument", "id": "SYN-00963", "source": "synthetic", "text": "Honestly the Tidewell Devices laparoscopic grasper are cheap. Laparoscopic grasper snapped at the tip twice today."}
+{"category": "instrument", "id": "SYN-00963", "source": "synthetic", "text": "Honestly the Synthetic Mfr F laparoscopic grasper are cheap. Laparoscopic grasper snapped at the tip twice today."}
 {"category": "instrument", "id": "SYN-00966", "source": "synthetic", "text": "No complaints about the Mayos, sturdy and easy to use."}
 {"category": "supply", "id": "SYN-00972", "source": "synthetic", "text": "Endo bags were hard to open AGAIN!!! Not acceptable."}
 {"category": "equipment", "id": "SYN-00978", "source": "synthetic", "text": "Insufflator was quiet, though setup takes way too long."}
-{"category": "instrument", "id": "SYN-00989", "source": "synthetic", "text": "The circular stapler from Northbeam Surgical misfired again during a hernia repair."}
-{"category": "instrument", "id": "SYN-00997", "source": "synthetic", "text": "The lap graspers from Tidewell kept slipping on the tissue AGAIN during a shoulder scope."}
+{"category": "instrument", "id": "SYN-00989", "source": "synthetic", "text": "The circular stapler from Synthetic Mfr A misfired again during a hernia repair."}
+{"category": "instrument", "id": "SYN-00997", "source": "synthetic", "text": "The lap graspers from Synthetic Mfr F kept slipping on the tissue AGAIN during a shoulder scope."}
 {"category": "equipment", "id": "SYN-00998", "source": "synthetic", "text": "Reminder that the tourniquet cuff was now stored in the core near OR 8."}
 {"category": "equipment", "id": "SYN-01005", "source": "synthetic", "text": "During the ORIF the insufflator shut off mid case and we had to open a second one."}
 {"category": "supply", "id": "SYN-01011", "source": "synthetic", "text": "Specimen bag was easy to deploy, though setup takes way too long."}
-{"category": "instrument", "id": "SYN-01013", "source": "synthetic", "text": "Aldermoor Metzenbaums came up dull from SPD. Surgeon was not happy."}
+{"category": "instrument", "id": "SYN-01013", "source": "synthetic", "text": "Synthetic Mfr G Metzenbaums came up dull from SPD. Surgeon was not happy."}
 {"category": "instrument", "id": "SYN-01031", "source": "synthetic", "text": "Third time this week the lap graspers kept slipping on the tissue. Can we switch vendors?"}
-{"category": "supply", "id": "SYN-01033", "source": "synthetic", "text": "Good sterile gloves overall, but Bluepeak Suppply Co. needs better packaging, two packs were torn."}
-{"category": "supply", "id": "SYN-01042", "source": "synthetic", "text": "Quillfield Labs sterile gloves ripped while gowning. Wasted a lot of time."}
+{"category": "supply", "id": "SYN-01033", "source": "synthetic", "text": "Good sterile gloves overall, but Synthetic Mfr D Suppply Co. needs better packaging, two packs were torn."}
+{"category": "supply", "id": "SYN-01042", "source": "synthetic", "text": "Synthetic Mfr H sterile gloves ripped while gowning. Wasted a lot of time."}
 {"category": "instrument", "id": "SYN-01044", "source": "synthetic", "text": "Bovie pencil overheated in my hand again!!"}
 {"category": "supply", "id": "SYN-01046", "source": "synthetic", "text": "Love the new lap pads. Way better than what we had."}
 {"category": "instrument", "id": "SYN-01048", "source": "synthetic", "text": "No complaints about the Metz scissors, crisp and easy to use."}
@@ -124,33 +124,33 @@
 {"category": "equipment", "id": "SYN-01088", "source": "synthetic", "text": "No complaints about the tray, well organized and easy to use."}
 {"category": "equipment", "id": "SYN-01091", "source": "synthetic", "text": "Operating table?? was stuck in Trendelenburg."}
 {"category": "instrument", "id": "SYN-01099", "source": "synthetic", "text": "During the THA the Kelly clamps were missing from the tray and we had to open a second one."}
-{"category": "equipment", "id": "SYN-01106", "source": "synthetic", "text": "Really like the new Northbeam Surgical camera tower, reliable and crisp."}
+{"category": "equipment", "id": "SYN-01106", "source": "synthetic", "text": "Really like the new Synthetic Mfr A camera tower, reliable and crisp."}
 {"category": "equipment", "id": "SYN-01118", "source": "synthetic", "text": "During the shoulder scope the OR table was stuck in Trendelenburg and we had to open a second one."}
 {"category": "supply", "id": "SYN-01121", "source": "synthetic", "text": "Had to swap the surgical gowns mid spinal fusion because they ripped at the seam. That cost us 30 minutes."}
-{"category": "instrument", "id": "SYN-01125", "source": "synthetic", "text": "Really like the new Kestrel linear stapler, easy to load and reliable."}
+{"category": "instrument", "id": "SYN-01125", "source": "synthetic", "text": "Really like the new Synthetic Mfr B linear stapler, easy to load and reliable."}
 {"category": "instrument", "id": "SYN-01130", "source": "synthetic", "text": "Third time this week the Metz scissors came up dull from SPD. Can we switch vendors?"}
-{"category": "supply", "id": "SYN-01133", "source": "synthetic", "text": "Honestly the Bluepeak Supply Co. C-arm drapes are clunky. C-arm drapes were back ordered twice today."}
+{"category": "supply", "id": "SYN-01133", "source": "synthetic", "text": "Honestly the Synthetic Mfr D C-arm drapes are clunky. C-arm drapes were back ordered twice today."}
 {"category": "equipment", "id": "SYN-01136", "source": "synthetic", "text": "Had to swap the laparoscopy tower mid valve replacement because it froze twice. That cost us 15 minutes."}
-{"category": "equipment", "id": "SYN-01140", "source": "synthetic", "text": "Really like the new Tidewell Devices C-arm, fast and crisp."}
+{"category": "equipment", "id": "SYN-01140", "source": "synthetic", "text": "Really like the new Synthetic Mfr F C-arm, fast and crisp."}
 {"category": "workflow", "id": "SYN-01141", "source": "synthetic", "text": "First case start in OR 1 was delayed 30 minutes, nobody had the pick list ready."}
 {"category": "supply", "id": "SYN-01162", "source": "synthetic", "text": "Had to swap the suture mid TURP because it snapped while tying. That cost us 30 minutes."}
 {"category": "equipment", "id": "SYN-01164", "source": "synthetic", "text": "During the hernia repair the C-arm showed error codes and we had to open a second one."}
 {"category": "instrument", "id": "SYN-01172", "source": "synthetic", "text": "The Kelly clamps were solid, but the Deavers were missing from the major set."}
-{"category": "supply", "id": "SYN-01181", "source": "synthetic", "text": "The gowns for the breast reconstruction were pulled from the Quillfield shipment."}
+{"category": "supply", "id": "SYN-01181", "source": "synthetic", "text": "The gowns for the breast reconstruction were pulled from the Synthetic Mfr H shipment."}
 {"category": "instrument", "id": "SYN-01190", "source": "synthetic", "text": "No complaints about the stapler, reliable and easy to use."}
 {"category": "workflow", "id": "SYN-01191", "source": "synthetic", "text": "Room 8 sat empty for 15 minutes waiting on housekeeping."}
 {"category": "supply", "id": "SYN-01211", "source": "synthetic", "text": "Raytecs shed lint again!!"}
-{"category": "instrument", "id": "SYN-01212", "source": "synthetic", "text": "Switched to the Corvane Medical 5 mm trocar for lap chole cases starting this week."}
-{"category": "instrument", "id": "SYN-01241", "source": "synthetic", "text": "The Bovie from Tidewell Devices kept cutting out again during a carotid endarterectomy."}
-{"category": "equipment", "id": "SYN-01259", "source": "synthetic", "text": "Northbeam C-arm kept freezing. Please look into this."}
-{"category": "supply", "id": "SYN-01267", "source": "synthetic", "text": "Northbeam Surgical C-arm drapes had a hole. This keeps happening."}
-{"category": "instrument", "id": "SYN-01279", "source": "synthetic", "text": "Halvorsen Instruments Deaver retractor came up with debris on it. This keeps happening."}
+{"category": "instrument", "id": "SYN-01212", "source": "synthetic", "text": "Switched to the Synthetic Mfr E 5 mm trocar for lap chole cases starting this week."}
+{"category": "instrument", "id": "SYN-01241", "source": "synthetic", "text": "The Bovie from Synthetic Mfr F kept cutting out again during a carotid endarterectomy."}
+{"category": "equipment", "id": "SYN-01259", "source": "synthetic", "text": "Synthetic Mfr A C-arm kept freezing. Please look into this."}
+{"category": "supply", "id": "SYN-01267", "source": "synthetic", "text": "Synthetic Mfr A C-arm drapes had a hole. This keeps happening."}
+{"category": "instrument", "id": "SYN-01279", "source": "synthetic", "text": "Synthetic Mfr C Deaver retractor came up with debris on it. This keeps happening."}
 {"category": "supply", "id": "SYN-01285", "source": "synthetic", "text": "Specimen bag was hard to open AGAIN!!! We lost 20 minutes."}
-{"category": "instrument", "id": "SYN-01292", "source": "synthetic", "text": "Aldermoor Healthcare Mayos were sharp for the whole bowel resection. Great job materials team!"}
+{"category": "instrument", "id": "SYN-01292", "source": "synthetic", "text": "Synthetic Mfr G Mayos were sharp for the whole bowel resection. Great job materials team!"}
 {"category": "equipment", "id": "SYN-01306", "source": "synthetic", "text": "Major set had bioburden in OR 1. This keeps happening."}
-{"category": "supply", "id": "SYN-01307", "source": "synthetic", "text": "The Quillfield Labs sterile gloves were excellent today, very comfortable."}
+{"category": "supply", "id": "SYN-01307", "source": "synthetic", "text": "The Synthetic Mfr H sterile gloves were excellent today, very comfortable."}
 {"category": "instrument", "id": "SYN-01314", "source": "synthetic", "text": "Ugh, Kelly clamps were missing from the tray."}
-{"category": "supply", "id": "SYN-01324", "source": "synthetic", "text": "Trialing the Quillfield Labs suture in OR 4 this month, will report back."}
+{"category": "supply", "id": "SYN-01324", "source": "synthetic", "text": "Trialing the Synthetic Mfr H suture in OR 4 this month, will report back."}
 {"category": "instrument", "id": "SYN-01337", "source": "synthetic", "text": "Stapler was smooth, though setup takes way too long."}
 {"category": "instrument", "id": "SYN-01345", "source": "synthetic", "text": "The Kelly clamp worked perfectly in OR 7, big improvement over the old ones."}
 {"category": "workflow", "id": "SYN-01371", "source": "synthetic", "text": "First case start in OR 10 was delayed 25 minutes, nobody had the pick list ready."}

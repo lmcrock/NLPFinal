@@ -1,0 +1,394 @@
+{
+  "skills": {
+    "python-pipeline": {
+      "primary": [
+        "nltk-expert",
+        "spacy-expert",
+        "data-engineer",
+        "qa-engineer"
+      ],
+      "working": [
+        "orchestrator",
+        "deploy-engineer"
+      ]
+    },
+    "nltk-text-processing": {
+      "primary": [
+        "nltk-expert"
+      ],
+      "working": [
+        "spacy-expert",
+        "data-engineer",
+        "qa-engineer"
+      ]
+    },
+    "vader-sentiment": {
+      "primary": [
+        "nltk-expert"
+      ],
+      "working": [
+        "spacy-expert",
+        "qa-engineer"
+      ]
+    },
+    "freqdist-collocations": {
+      "primary": [
+        "nltk-expert"
+      ],
+      "working": [
+        "viz-specialist"
+      ]
+    },
+    "spacy-entity-ruler": {
+      "primary": [
+        "spacy-expert"
+      ],
+      "working": [
+        "nltk-expert",
+        "data-engineer",
+        "qa-engineer"
+      ]
+    },
+    "aspect-sentiment-parsing": {
+      "primary": [
+        "spacy-expert"
+      ],
+      "working": [
+        "nltk-expert",
+        "qa-engineer"
+      ]
+    },
+    "displacy-rendering": {
+      "primary": [
+        "spacy-expert"
+      ],
+      "working": [
+        "frontend-engineer",
+        "viz-specialist"
+      ]
+    },
+    "text-normalization": {
+      "primary": [
+        "nltk-expert",
+        "spacy-expert",
+        "data-engineer"
+      ],
+      "working": [
+        "qa-engineer"
+      ]
+    },
+    "surgical-domain-vocabulary": {
+      "primary": [
+        "spacy-expert",
+        "data-engineer"
+      ],
+      "working": [
+        "nltk-expert",
+        "viz-specialist",
+        "qa-engineer"
+      ]
+    },
+    "openfda-maude-data": {
+      "primary": [
+        "data-engineer"
+      ],
+      "working": [
+        "spacy-expert",
+        "viz-specialist"
+      ]
+    },
+    "synthetic-data-generation": {
+      "primary": [
+        "data-engineer"
+      ],
+      "working": [
+        "qa-engineer"
+      ]
+    },
+    "data-ethics-privacy": {
+      "primary": [
+        "meta-agent",
+        "data-engineer",
+        "viz-specialist",
+        "qa-engineer"
+      ],
+      "working": [
+        "orchestrator"
+      ]
+    },
+    "json-contract": {
+      "primary": [
+        "orchestrator"
+      ],
+      "working": [
+        "nltk-expert",
+        "spacy-expert",
+        "data-engineer",
+        "frontend-engineer",
+        "viz-specialist",
+        "qa-engineer"
+      ]
+    },
+    "pyodide-runtime": {
+      "primary": [
+        "nltk-expert",
+        "frontend-engineer"
+      ],
+      "working": [
+        "deploy-engineer",
+        "qa-engineer"
+      ]
+    },
+    "static-web-frontend": {
+      "primary": [
+        "frontend-engineer",
+        "viz-specialist"
+      ],
+      "working": [
+        "qa-engineer"
+      ]
+    },
+    "data-visualization": {
+      "primary": [
+        "viz-specialist"
+      ],
+      "working": [
+        "frontend-engineer"
+      ]
+    },
+    "accessibility-responsive": {
+      "primary": [
+        "frontend-engineer",
+        "viz-specialist"
+      ],
+      "working": [
+        "qa-engineer"
+      ]
+    },
+    "netlify-build-config": {
+      "primary": [
+        "deploy-engineer"
+      ],
+      "working": [
+        "orchestrator",
+        "frontend-engineer",
+        "qa-engineer"
+      ]
+    },
+    "version-pinning": {
+      "primary": [
+        "deploy-engineer"
+      ],
+      "working": [
+        "orchestrator",
+        "nltk-expert",
+        "spacy-expert",
+        "frontend-engineer"
+      ]
+    },
+    "testing-pytest-playwright": {
+      "primary": [
+        "qa-engineer"
+      ],
+      "working": [
+        "nltk-expert",
+        "spacy-expert",
+        "frontend-engineer",
+        "deploy-engineer"
+      ]
+    },
+    "evaluation-metrics": {
+      "primary": [
+        "qa-engineer"
+      ],
+      "working": [
+        "nltk-expert",
+        "spacy-expert",
+        "data-engineer",
+        "viz-specialist"
+      ]
+    },
+    "git-workflow": {
+      "primary": [
+        "orchestrator"
+      ],
+      "working": [
+        "meta-agent",
+        "nltk-expert",
+        "spacy-expert",
+        "data-engineer",
+        "frontend-engineer",
+        "viz-specialist",
+        "deploy-engineer",
+        "qa-engineer"
+      ]
+    },
+    "task-planning": {
+      "primary": [
+        "orchestrator"
+      ],
+      "working": [
+        "meta-agent"
+      ]
+    },
+    "agent-design": {
+      "primary": [
+        "meta-agent"
+      ],
+      "working": [
+        "orchestrator"
+      ]
+    }
+  },
+  "agents": {
+    "orchestrator": {
+      "primary": [
+        "json-contract",
+        "git-workflow",
+        "task-planning"
+      ],
+      "working": [
+        "python-pipeline",
+        "data-ethics-privacy",
+        "netlify-build-config",
+        "version-pinning",
+        "agent-design"
+      ]
+    },
+    "meta-agent": {
+      "primary": [
+        "data-ethics-privacy",
+        "agent-design"
+      ],
+      "working": [
+        "git-workflow",
+        "task-planning"
+      ]
+    },
+    "nltk-expert": {
+      "primary": [
+        "python-pipeline",
+        "nltk-text-processing",
+        "vader-sentiment",
+        "freqdist-collocations",
+        "text-normalization",
+        "pyodide-runtime"
+      ],
+      "working": [
+        "spacy-entity-ruler",
+        "aspect-sentiment-parsing",
+        "surgical-domain-vocabulary",
+        "json-contract",
+        "version-pinning",
+        "testing-pytest-playwright",
+        "evaluation-metrics",
+        "git-workflow"
+      ]
+    },
+    "spacy-expert": {
+      "primary": [
+        "python-pipeline",
+        "spacy-entity-ruler",
+        "aspect-sentiment-parsing",
+        "displacy-rendering",
+        "text-normalization",
+        "surgical-domain-vocabulary"
+      ],
+      "working": [
+        "nltk-text-processing",
+        "vader-sentiment",
+        "openfda-maude-data",
+        "json-contract",
+        "version-pinning",
+        "testing-pytest-playwright",
+        "evaluation-metrics",
+        "git-workflow"
+      ]
+    },
+    "data-engineer": {
+      "primary": [
+        "python-pipeline",
+        "text-normalization",
+        "surgical-domain-vocabulary",
+        "openfda-maude-data",
+        "synthetic-data-generation",
+        "data-ethics-privacy"
+      ],
+      "working": [
+        "nltk-text-processing",
+        "spacy-entity-ruler",
+        "json-contract",
+        "evaluation-metrics",
+        "git-workflow"
+      ]
+    },
+    "frontend-engineer": {
+      "primary": [
+        "pyodide-runtime",
+        "static-web-frontend",
+        "accessibility-responsive"
+      ],
+      "working": [
+        "displacy-rendering",
+        "json-contract",
+        "data-visualization",
+        "netlify-build-config",
+        "version-pinning",
+        "testing-pytest-playwright",
+        "git-workflow"
+      ]
+    },
+    "viz-specialist": {
+      "primary": [
+        "data-ethics-privacy",
+        "static-web-frontend",
+        "data-visualization",
+        "accessibility-responsive"
+      ],
+      "working": [
+        "freqdist-collocations",
+        "displacy-rendering",
+        "surgical-domain-vocabulary",
+        "openfda-maude-data",
+        "json-contract",
+        "evaluation-metrics",
+        "git-workflow"
+      ]
+    },
+    "deploy-engineer": {
+      "primary": [
+        "netlify-build-config",
+        "version-pinning"
+      ],
+      "working": [
+        "python-pipeline",
+        "pyodide-runtime",
+        "testing-pytest-playwright",
+        "git-workflow"
+      ]
+    },
+    "qa-engineer": {
+      "primary": [
+        "python-pipeline",
+        "data-ethics-privacy",
+        "testing-pytest-playwright",
+        "evaluation-metrics"
+      ],
+      "working": [
+        "nltk-text-processing",
+        "vader-sentiment",
+        "spacy-entity-ruler",
+        "aspect-sentiment-parsing",
+        "text-normalization",
+        "surgical-domain-vocabulary",
+        "synthetic-data-generation",
+        "json-contract",
+        "pyodide-runtime",
+        "static-web-frontend",
+        "accessibility-responsive",
+        "netlify-build-config",
+        "git-workflow"
+      ]
+    }
+  }
+}

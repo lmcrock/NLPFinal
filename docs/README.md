@@ -15,6 +15,7 @@ These docs are the shared context for the team of expert agents that will build 
 | 3 | Dataset | [03-dataset.md](03-dataset.md) | **openFDA MAUDE** device-problem narratives (public domain, CC0) + **seeded synthetic staff feedback** with fictional manufacturers; no PHI |
 | 4 | Netlify architecture | [04-netlify-architecture.md](04-netlify-architecture.md) | **Python NLP at build time → static JSON**, plus a **Pyodide + NLTK** live box in the browser. No Python Functions on Netlify; no spaCy in Pyodide. |
 | 5 | Expert roster | [expert-roster.md](expert-roster.md) | 9 agents (Orchestrator, Meta, NLTK, spaCy, Data, Frontend, Viz, Deploy, QA) with a skills-sharing matrix and build order |
+| 6 | Agent brains | [agent-brains.md](agent-brains.md) | Names, personalities, models and knowledge folders of the 9 Claude Code subagents (`.claude/agents/`), wired to 24 skills (`.claude/skills/`). Team guide: [`../CLAUDE.md`](../CLAUDE.md) |
 
 ## Key decisions (summary)
 

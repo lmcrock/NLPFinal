@@ -74,13 +74,16 @@ Everything in the publish directory is served from Netlify's CDN, including JSON
   2. Optionally zip them (`site/nltk_data.zip`) to make one request.
   3. In the worker: `fetch()` the zip, write it into Pyodide's virtual FS (`pyodide.unpackArchive(buffer, "zip", {extractDir: "/"})`; the archive's top folder is `nltk_data/`), then in Python `nltk.data.path.append("/nltk_data")`.
   - Serving from **our own Netlify origin** avoids CORS issues.
-- Load Pyodide from the jsDelivr CDN with a **pinned version** (`https://cdn.jsdelivr.net/pyodide/v<version>/full/pyodide.js`). The team must pin the exact version listed on the Pyodide site at build time and **not** use "latest".
+- Load Pyodide from the jsDelivr CDN with a **pinned version** (`https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs` as of 2026-12-01). The team must pin the exact version listed on the Pyodide site at build time and **not** use "latest".
 - Run Pyodide in a **Web Worker** so the page stays responsive. The first load downloads the Python runtime plus NLTK (several MB, a few seconds). Show a "Loading Python NLP engine…" state, then cache.
 - Ship the **same** `or_lexicon.json`, stopword policy and `or_gazetteer.json` used at build time, so live and batch results agree.
 
+> **Update 2026-12-01 (from `knowledge/frontend-engineer/03-pyodide-webworker.md`):** current Pyodide (**314.0.8**) requires a **module worker**: "Pyodide requires a module-type worker because `pyodide.asm.mjs` is an ES module. Classic workers using `importScripts()` are not supported." The sketch below uses the module form.
+
 ```js
-// worker.js (sketch)
-importScripts("https://cdn.jsdelivr.net/pyodide/vX.Y.Z/full/pyodide.js"); // pin X.Y.Z
+// main thread: const worker = new Worker("/worker.js", { type: "module" });
+// worker.js (module worker sketch)
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs"; // pinned
 let py;
 async function init() {
   py = await loadPyodide();
@@ -144,9 +147,8 @@ self.onmessage = async (e) => {
 ```toml
 [build]
   command = """
-    python -m spacy download en_core_web_sm &&
     python -m nltk.downloader -d site/nltk_data punkt_tab stopwords vader_lexicon &&
-    (cd site && zip -qr nltk_data.zip nltk_data) &&
+    (cd site && python -m zipfile -c nltk_data.zip nltk_data) &&
     python pipeline/build_site_data.py
   """
   publish = "site"
@@ -165,13 +167,14 @@ self.onmessage = async (e) => {
 ```
 nltk==3.9.4      # match the NLTK version prebuilt in Pyodide so batch and live results agree
 spacy==3.8.*
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 ```
 
 (As of this research PyPI already has NLTK 3.10.x, but Pyodide ships 3.9.4. Pin the build to the Pyodide version, or re-check the Pyodide package list and move both together.)
 
 Notes:
-- If `python -m spacy download` is flaky in CI, put the pinned wheel URL for `en_core_web_sm` (from `github.com/explosion/spacy-models/releases`) directly in `requirements.txt`.
-- Check that `zip` is available in the build image. If not, use `python -m zipfile -c site/nltk_data.zip site/nltk_data`, which always works.
+- The model is installed from its pinned wheel URL in `requirements.txt` (spaCy's docs recommend this over `spacy download` for automated builds; URL verified 2026-12-01).
+- `zip` is not listed in Netlify's build software, so the command uses `python -m zipfile -c`, which always works.
 - Test locally with the Netlify CLI (`netlify build`, then `netlify dev` or `netlify deploy --dir=site`).
 - Don't call openFDA during every Netlify build: commit a **dated snapshot** (`data/raw/maude_snapshot.jsonl`) produced by `ingest_maude.py`. This keeps builds deterministic and avoids the 1,000/day keyless rate limit.
 

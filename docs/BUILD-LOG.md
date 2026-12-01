@@ -1,8 +1,21 @@
 # OR Insight — Build log
 
-Build date: 2026-12-01. Orchestrated by **Harper** (`orchestrator`, opus). Task board and contract: [PLAN.md](PLAN.md).
+Build date: 2026-12-01. Round 1 orchestrated by **Harper** (`orchestrator`, opus); round 2 coordinated by the main Claude session. Task board and contract: [PLAN.md](PLAN.md).
 
-## Read this first: who actually did the work
+## Who actually performed each task (summary)
+
+"Owner" = the agent whose role and files the task belongs to. "Performer" = what actually ran.
+
+| Stage | Commits | Owner(s) | Performer | Native subagent? |
+|---|---|---|---|---|
+| Before round 1: agents, skills, docs, knowledge notes | `bc84f1c`…`92ec459` | meta-agent / all | Main Claude session (not an agent); 7 general-purpose research subagents wrote the `knowledge/` folders | No (project agents not yet registered as native types) |
+| Round 1: build, all phases 0–5 | `f601914`, `c7eb65e` | Harper, Dex, Remy, Tessa, Lex, Juno, Iris, Vera | **Harper only** (general-purpose Opus subagent that loaded `orchestrator.md`; no Agent tool, so no specialists spawned) | No |
+| Round 2: data fix | `5f53ca4` | Dex · data-engineer | Dex | Yes, invoked from main session |
+| Round 2: specialist reviews | `3d88e5d` | Lex, Tessa, Juno, Iris, Remy, Vera | Each named specialist did its own work | Yes, invoked from main session |
+| Round 2: coordination + verification | — | Harper · orchestrator | Main session as coordinator (Harper not re-invoked) | — |
+| Process review | uncommitted | Quinn · meta-agent | Quinn | Yes |
+
+## Round 1 detail: owner vs performer
 
 The user asked for each task to be delegated to the specialist subagents. In this build session that was **not possible**. The project agents could not be registered as native agent types. The orchestrator session itself (a general-purpose subagent loaded with `orchestrator.md`) had **no Agent tool**, so it could not spawn Dex, Lex, Tessa, Juno, Iris, Remy, Vera or Quinn.
 
@@ -16,7 +29,7 @@ The log therefore names both:
 
 No specialist subagent ran. The work is recorded under the owner's name to show which rules were applied, not to claim that a separate agent did it. Model column = the owner's frontmatter model / the model that actually ran.
 
-## Phase log
+## Round 1 phase log
 
 | Phase | Owner (persona · agent · model) | Performed by | Task | Files | Verification |
 |---|---|---|---|---|---|
@@ -39,7 +52,7 @@ No specialist subagent ran. The work is recorded under the owner's name to show 
 | 4 | Vera · qa-engineer · sonnet | Harper (Opus) | Evaluation: accuracy, macro-F1, confusion; exact + lenient span P/R/F1; kappa (team vs template); issue P/R/F1 | `pipeline/evaluate.py` | `eval.json` contract test |
 | 4 | Vera · qa-engineer · sonnet | Harper (Opus) | pytest suite (8 files) and Playwright smoke (26 checks) | `tests/` | 53 passed; 26/26 checks |
 | 5 | Harper · orchestrator · opus | Harper (Opus) | README, PLAN, BUILD-LOG | docs | — |
-| 5 | Quinn · meta-agent · opus | — | Process review | — | **Skipped** (usage limit). Notes below are Harper's, not Quinn's |
+| 5 | Quinn · meta-agent · opus | — | Process review | — | Skipped in round 1 (usage limit); done after round 2, see "Process retro (Quinn)" |
 
 ## Fix loops (QA → owner)
 - **Lex (live_analyzer):** QA found that `content_tokens` dropped `or_room_4` (digits) and the kept negation `n't` (not alphabetic). Fixed with a word regex plus the KEEP set. One test input was corrected: "didn't fire" is deliberately kept whole as the issue MWE `did_n't_fire`.
@@ -72,7 +85,40 @@ No specialist subagent ran. The work is recorded under the owner's name to show 
 4. spaCy runs on offset-preserving sentence-cased text. NLTK runs on `normalize()` text. Sentence scores use the display sentences, normalized before scoring.
 5. A test-only `VENDOR_DIR` routes the CDN URLs to local copies inside Playwright. The site always uses the pinned jsDelivr URLs.
 
-## Retro (Harper; the meta-agent review was skipped)
+## Round 2: specialist reviews (commits `5f53ca4`, `3d88e5d`)
+
+Each specialist ran as a **native project subagent** invoked directly from the main session and did its own work. The main session acted as coordinator in place of Harper, who was not re-invoked. The round-1 results above are historical; round-2 numbers are below.
+
+| Owner (performer) | Work and findings |
+|---|---|
+| Dex · data-engineer | Replaced the fictional manufacturers with "Synthetic Mfr A–H". Generation stays byte-reproducible through internal RNG-compat constants, so the gold labels stay valid. Was cut off once by an API rate limit and resumed. |
+| Lex · nltk-expert | Found the ALL-CAPS "OR" conjunction bug (bare "OR" in caps text became `operating_room`). The coordinator approved the fix to the shared `textnorm.py`; Lex fixed it with a test. Explained the +0.224 score as VADER's negation window. Flagged "fire" = +0.8 in the lexicon (left unchanged). |
+| Tessa · spacy-expert | Removed false positives from bare "kelly" (surnames) and verb "pan"; added tests. Noted that live mode (gazetteer, no spaCy) can't do the NOUN check. |
+| Juno · frontend-engineer | Review passed. Added the synthetic-only note on the manufacturers panel and the label-source note on the evaluation panel. |
+| Iris · viz-specialist | Near-zero bar borders, stacked segment borders, low-n labels. |
+| Remy · deploy-engineer | Removed the hardcoded sandbox CA path from `build_local.sh`. Open: spacy pinned exact before the first green Netlify build (accepted by the coordinator); the duplicate `site/nltk_data` folder is published. |
+| Vera · qa-engineer | Second annotator (an LLM) labeled 64 of 159 gold records blind: κ = 1.000. This is agreement between two LLM agents on unambiguous templates; the mixed→neutral rule was the only judgment call. Leakage ablation (acc/macro-F1): full 0.730/0.697; without `stopped` 0.730/0.697; without stopped, work, lock, stick, seat, lower 0.723/0.691; stock 0.553/0.557. The lexicon gain survives. All gold is synthetic and the tuned numbers are in-sample. |
+
+**Verification (main session):** full rebuild OK; **57 pytest passed**; Playwright smoke 26/26.
+
+## Process retro (Quinn, meta-agent)
+
+What went wrong, and why:
+- **Nested delegation was impossible.** Harper, run as a subagent, had no Agent tool (observed in round 1; see https://code.claude.com/docs/en/sub-agents), so it could not delegate; `orchestrator.md` assumed it could. Round 1 became one performer in eight roles.
+- **Agents not registered natively at first.** The definitions were created mid-session, so they were not available as native types until later; round 1 fell back to general-purpose + "load the .md".
+- **One performer in every role → in-sample evaluation.** The same session wrote the templates, the lexicon and the gold labels, and tuned on the gold disagreements. Round 2's second annotator was also an LLM (κ 1.000 on easy templates), so independence is still unproven.
+- **Rate-limit interruption.** Dex was cut off mid-task and resumed; work was recoverable only because the generation is deterministic and checked by md5.
+- **Parallel agents vs shared generated files.** Parallel specialists shared generated files (`or_patterns.jsonl`, `or_gazetteer.json`, `site/data/`) that any build rewrites. The no-build rule (specialists edit sources and tests only; the coordinator runs one build at the end) prevented collisions.
+- **Good:** native specialists found real bugs Harper missed (caps "OR", "kelly"/"pan"), which supports real delegation over role-play.
+
+What to change (recommendations to the orchestrator; agent/skill edits not made here):
+- Run the orchestrator as the **main session** (`claude --agent orchestrator`) so it can spawn specialists; add a pre-flight line to `orchestrator.md`: "if no Agent tool, stop and say so".
+- Add the no-build rule for parallel specialists to `task-planning` (generated files are written only by the coordinator's final build).
+- Get a **human** second annotator, and add real MAUDE records to the gold set, so κ and accuracy are not in-sample on synthetic templates.
+- Lex to review "fire" (+0.8) in `or_lexicon.json` with a held-out check; Remy to drop the duplicate published `site/nltk_data`; Vera to add an `eval.json` key test for the new second-annotator and ablation keys.
+- Wording: rename "team gold" to "team labels (synthetic, LLM-labeled)" on the evaluation panel and in README.
+
+## Round 1 retro (Harper; written before the meta-agent review)
 - **Biggest process gap:** delegation. The orchestrator definition assumes `Agent(...)` is available, but a nested general-purpose session does not get it. Recommendation for Quinn: if the orchestrator cannot spawn agents, it should say so before Phase 0, and the main session should spawn the specialists itself.
 - **Good:** one shared analyzer module for build and Pyodide made parity a test rather than a hope (live == build on all 20 sampled comments).
 - **Risks:**

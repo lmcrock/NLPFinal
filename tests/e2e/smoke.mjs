@@ -113,6 +113,7 @@ async function main() {
     check("live analyzer returns a result", live.includes("Live · NLTK in Pyodide"), `${((Date.now() - t0) / 1000).toFixed(1)} s`);
     check("live gazetteer entities (incl. fuzzy match)", live.includes("stapler") && live.includes("fuzzy"));
     check("live issue keywords", live.toLowerCase().includes("misfire"));
+    check("live issue callout separates issues from overall tone", !!(await page.$("#live-issues")) && (await page.textContent("#live-issues")).includes("Reported issues"));
     const livePy = await page.evaluate(async () => {
       const r = await fetch("data/comments.json").then((x) => x.json());
       return r.length;

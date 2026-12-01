@@ -25,6 +25,12 @@
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adson"}, {"LOWER": "pickups"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}, {"LOWER": "clamp"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}, {"LOWER": "clamps"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "arthroscopic"}, {"LOWER": "shaver"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "arthroscopic"}, {"LOWER": "shavers"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shaver"}, {"LOWER": "blade"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shaver"}, {"LOWER": "blades"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shaver"}, {"LOWER": "handpiece"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shaver"}, {"LOWER": "handpieces"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}, {"LOWER": "clamp"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}, {"LOWER": "clamps"}]}
 {"id": "balfour_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "balfour"}, {"LOWER": "retractor"}]}
@@ -156,6 +162,9 @@
 {"id": "suction_canister", "label": "EQUIPMENT", "pattern": [{"LOWER": "suction"}, {"LOWER": "canisters"}]}
 {"id": "suction_canister", "label": "EQUIPMENT", "pattern": [{"LOWER": "suction"}, {"LOWER": "regulator"}]}
 {"id": "suction_canister", "label": "EQUIPMENT", "pattern": [{"LOWER": "wall"}, {"LOWER": "suction"}]}
+{"id": "suction_tubing", "label": "SUPPLY", "pattern": [{"LOWER": "suction"}, {"LOWER": "tube"}]}
+{"id": "suction_tubing", "label": "SUPPLY", "pattern": [{"LOWER": "suction"}, {"LOWER": "tubes"}]}
+{"id": "suction_tubing", "label": "SUPPLY", "pattern": [{"LOWER": "suction"}, {"LOWER": "tubing"}]}
 {"id": "surgical_robot", "label": "EQUIPMENT", "pattern": [{"LOWER": "robot"}, {"LOWER": "arm"}]}
 {"id": "surgical_robot", "label": "EQUIPMENT", "pattern": [{"LOWER": "robot"}, {"LOWER": "arms"}]}
 {"id": "surgical_robot", "label": "EQUIPMENT", "pattern": [{"LOWER": "robotic"}, {"LOWER": "arm"}]}
@@ -177,6 +186,8 @@
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adson"}]}
 {"id": "adson_forceps", "label": "INSTRUMENT", "pattern": [{"LOWER": "adsons"}]}
 {"id": "allis_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "allis"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shaver"}]}
+{"id": "arthroscopic_shaver", "label": "INSTRUMENT", "pattern": [{"LOWER": "shavers"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcock"}]}
 {"id": "babcock_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "babcocks"}]}
 {"id": "balfour_retractor", "label": "INSTRUMENT", "pattern": [{"LOWER": "balfour"}]}

@@ -472,6 +472,50 @@
   ]
  },
  {
+  "id": "clog",
+  "name": "Clog / blockage",
+  "patterns": [
+   [
+    {
+     "LEMMA": "clog"
+    }
+   ],
+   [
+    {
+     "LOWER": "clog"
+    }
+   ],
+   [
+    {
+     "LOWER": "clogs"
+    }
+   ],
+   [
+    {
+     "LOWER": "clogged"
+    }
+   ],
+   [
+    {
+     "LOWER": "clogging"
+    }
+   ],
+   [
+    {
+     "LOWER": "kept"
+    },
+    {
+     "LOWER": "clogging"
+    }
+   ],
+   [
+    {
+     "LOWER": "blocked"
+    }
+   ]
+  ]
+ },
+ {
   "id": "wet_pack",
   "name": "Wet pack",
   "patterns": [

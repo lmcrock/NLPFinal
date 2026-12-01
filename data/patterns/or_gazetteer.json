@@ -43,6 +43,14 @@
   "INSTRUMENT",
   "allis_clamp"
  ],
+ "arthroscopic shaver": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "arthroscopic shavers": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
  "autoclave": [
   "EQUIPMENT",
   "sterilizer"
@@ -110,6 +118,10 @@
  "bioburden": [
   "ISSUE",
   "bioburden"
+ ],
+ "blocked": [
+  "ISSUE",
+  "clog"
  ],
  "blunt": [
   "ISSUE",
@@ -234,6 +246,22 @@
  "clip appliers": [
   "INSTRUMENT",
   "clip_applier"
+ ],
+ "clog": [
+  "ISSUE",
+  "clog"
+ ],
+ "clogged": [
+  "ISSUE",
+  "clog"
+ ],
+ "clogging": [
+  "ISSUE",
+  "clog"
+ ],
+ "clogs": [
+  "ISSUE",
+  "clog"
  ],
  "clunky": [
   "ISSUE",
@@ -647,6 +675,10 @@
   "ISSUE",
   "malfunction"
  ],
+ "kept clogging": [
+  "ISSUE",
+  "clog"
+ ],
  "knife blade": [
   "INSTRUMENT",
   "scalpel"
@@ -1047,6 +1079,30 @@
   "SUPPLY",
   "sharps_container"
  ],
+ "shaver": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "shaver blade": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "shaver blades": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "shaver handpiece": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "shaver handpieces": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
+ "shavers": [
+  "INSTRUMENT",
+  "arthroscopic_shaver"
+ ],
  "shut down": [
   "ISSUE",
   "malfunction"
@@ -1182,6 +1238,18 @@
  "suction tips": [
   "INSTRUMENT",
   "yankauer"
+ ],
+ "suction tube": [
+  "SUPPLY",
+  "suction_tubing"
+ ],
+ "suction tubes": [
+  "SUPPLY",
+  "suction_tubing"
+ ],
+ "suction tubing": [
+  "SUPPLY",
+  "suction_tubing"
  ],
  "surgical drape": [
   "SUPPLY",

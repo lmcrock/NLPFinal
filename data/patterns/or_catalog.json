@@ -6,6 +6,9 @@
   "bioburden": {
    "name": "Bioburden / contamination"
   },
+  "clog": {
+   "name": "Clog / blockage"
+  },
   "delay": {
    "name": "Delay / turnover"
   },
@@ -57,6 +60,10 @@
   "allis_clamp": {
    "label": "INSTRUMENT",
    "name": "Allis clamp"
+  },
+  "arthroscopic_shaver": {
+   "label": "INSTRUMENT",
+   "name": "Arthroscopic shaver"
   },
   "babcock_clamp": {
    "label": "INSTRUMENT",
@@ -217,6 +224,10 @@
   "suction_canister": {
    "label": "EQUIPMENT",
    "name": "Suction canister"
+  },
+  "suction_tubing": {
+   "label": "SUPPLY",
+   "name": "Suction tubing"
   },
   "surgical_robot": {
    "label": "EQUIPMENT",

@@ -85,7 +85,7 @@
 
       <section class="card span-2" aria-labelledby="team-t">
         <h2 id="team-t">The agent team</h2>
-        <p class="small muted">OR Insight was planned and built with nine Claude Code agent definitions (<code>.claude/agents/</code>) that share 24 skills. Source: <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/agent-brains.md">docs/agent-brains.md</a>. Who actually performed each build task is recorded in <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/BUILD-LOG.md">BUILD-LOG.md</a>.</p>
+        <p class="small muted">OR Insight was planned and built with nine Claude Code agent definitions (<code>.claude/agents/</code>) that share 24 skills. Source: <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/agent-brains.md">docs/agent-brains.md</a>. Who actually performed each task is recorded in <a href="https://github.com/lmcrock/NLPFinal/blob/main/docs/BUILD-LOG.md">BUILD-LOG.md</a>. In short: Harper (orchestrator) built the first version alone, acting in each specialist's role, because nested delegation was unavailable; the specialists later ran as real subagents for independent reviews and fixes, coordinated from the main Claude Code session.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th scope="col">Persona</th><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Model</th></tr></thead>
@@ -111,7 +111,7 @@
           <li><strong>Fictional manufacturers.</strong> Synthetic Mfr A, Synthetic Mfr B, Synthetic Mfr C, Synthetic Mfr D, Synthetic Mfr E, Synthetic Mfr F, Synthetic Mfr G and Synthetic Mfr H are invented names. Differences between them were built into the generator for the demo.</li>
           <li><strong>No patient data.</strong> No patient, staff or facility information is used; rooms are "OR 1"–"OR 12". The build scans published text for PHI-like patterns and fails if any are found. Please do not type patient information into the live analyzer (it stays in your browser regardless).</li>
           <li><strong>openFDA MAUDE.</strong> No MAUDE snapshot is committed in this build, and the Netlify build never calls openFDA. If one is added later, MAUDE reports are unverified, may be incomplete or duplicated, and cannot be used to estimate how often a device malfunctions or to compare devices; the site would only report shares of reports.</li>
-          <li><strong>Evaluation labels.</strong> The team gold set (159 comments) was labeled in one pass by the build session; template-derived labels are reported separately and are not human labels.</li>
+          <li><strong>Evaluation labels.</strong> The 159 team labels are synthetic comments labeled by an LLM agent; a second LLM agent blind-labeled 64 of them (κ = 1.000 — agreement between two AI agents on clear-cut templates, not human agreement). Template-derived labels are reported separately. No human annotator and no real (MAUDE) comments are in the evaluation set, so scores are in-sample and describe the synthetic data only.</li>
         </ul>
       </section>
     </div>

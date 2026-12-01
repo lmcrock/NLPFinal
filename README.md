@@ -72,13 +72,13 @@ node tests/e2e/smoke.mjs https://<deploy-preview>.netlify.app/
 | Label source | Model | Accuracy | Macro-F1 |
 |---|---|---|---|
 | Team labels, synthetic, LLM-labeled (n=159) | Stock VADER | 0.553 | 0.557 |
-| Team labels, synthetic, LLM-labeled (n=159) | VADER + OR lexicon | **0.730** | **0.697** |
+| Team labels, synthetic, LLM-labeled (n=159) | VADER + OR lexicon | **0.761** | **0.733** |
 | Template-derived (n=1,400) | Stock VADER | 0.561 | 0.555 |
-| Template-derived (n=1,400) | VADER + OR lexicon | **0.723** | **0.685** |
+| Template-derived (n=1,400) | VADER + OR lexicon | **0.742** | **0.715** |
 
 - **EntityRuler on team labels (synthetic, LLM-labeled):** exact-span micro F1 0.974; lenient overlap F1 0.988.
 - **Issue Matcher vs. template labels:** F1 0.832.
-- **Labeling protocol and caveats** are in [data/README.md](data/README.md). The 159 team labels were made by an LLM agent; a second LLM agent (Vera) blind-labeled 64 of them (κ = 1.000, LLM–LLM agreement on unambiguous templates, not human agreement). A leakage ablation (removing lexicon entries possibly added after viewing labels) moves tuned accuracy 0.730 → 0.723, so the gain over stock VADER holds. All labeled records are synthetic; template labels are not human labels.
+- **Labeling protocol and caveats** are in [data/README.md](data/README.md). The 159 team labels were made by an LLM agent; a second LLM agent (Vera) blind-labeled 64 of them (κ = 1.000, LLM–LLM agreement on unambiguous templates, not human agreement). A leakage ablation (removing lexicon entries possibly added after viewing labels) moves tuned accuracy 0.761 → 0.748, so the gain over stock VADER (0.553) holds. Round-3 lexicon additions (clog forms, `alarming`, `please` → 0.0) came from manual testing on the deployed site, not from the labels, but they were added after the evaluation existed, so the tuned numbers remain in-sample. All labeled records are synthetic; template labels are not human labels.
 
 ## Docs
 - [docs/README.md](docs/README.md): research index.

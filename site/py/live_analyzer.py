@@ -26,7 +26,7 @@ from nltk.tokenize import MWETokenizer, sent_tokenize, word_tokenize
 
 from textnorm import clean, normalize
 
-ANALYZER_VERSION = "1.0.0"
+ANALYZER_VERSION = "1.1.0"
 POS_T, NEG_T = 0.05, -0.05
 
 # Stopword policy (skill `nltk-text-processing`): keep negations/intensifiers,
@@ -173,9 +173,19 @@ def polarity(text: str) -> dict:
 
 
 def sentences(text: str) -> list[dict]:
-    """Per-sentence VADER (sentences split on the display text)."""
-    out = []
+    """Per-sentence VADER (sentences split on the display text).
+
+    Punctuation-only fragments (e.g. the lone "!" left by "!!!") are merged
+    into the previous sentence.
+    """
+    parts: list[str] = []
     for s in sent_tokenize(clean(text)):
+        if parts and not any(ch.isalnum() for ch in s):
+            parts[-1] = parts[-1] + s
+        else:
+            parts.append(s)
+    out = []
+    for s in parts:
         c = score(s)
         out.append({"text": s, "compound": c, "label": label_of(c)})
     return out
@@ -199,15 +209,50 @@ def tag(toks: list[str], fixes: dict | None = None) -> tuple[list[dict], list[di
     return ents, issues
 
 
-def lexicon_hits(toks: list[str]) -> list[dict]:
-    """Words whose score comes from (or was changed by) the OR lexicon."""
+def _vader_words(text: str) -> list[str]:
+    """Lowercased words of normalize(text): punctuation stripped, split on whitespace/underscore."""
+    words = []
+    for w in re.split(r"[\s_]+", normalize(text).lower()):
+        w = re.sub(r"^[^\w']+|[^\w']+$", "", w).strip("'")
+        if w:
+            words.append(w)
+    return words
+
+
+def lexicon_hits(text: str) -> tuple[list[dict], str]:
+    """Words whose tuned score differs from stock VADER, plus a short note.
+
+    Works on VADER-style words (not MWE-merged tokens), so ``fire`` inside
+    ``did_not_fire`` is reported. ``negated`` marks a hit with a negator in
+    the preceding 3 words (VADER's own window).
+    """
     lex, stock = _state["lexicon"], _state["stock"].lexicon
+    words = _vader_words(text)
     seen, out = set(), []
-    for t in toks:
-        if t in lex and t not in seen:
-            seen.add(t)
-            out.append({"word": t, "or_score": lex[t], "stock_score": stock.get(t)})
-    return out
+    for i, w in enumerate(words):
+        if w in lex and w not in seen and float(lex[w]) != float(stock.get(w, 0.0)):
+            seen.add(w)
+            neg = [p for p in words[max(0, i - 3):i] if _state["stock"].constants.negated([p], include_nt=True)]
+            rec = {"word": w, "or_score": lex[w], "stock_score": stock.get(w), "negated": bool(neg)}
+            if neg:
+                rec["negator"] = neg[-1]
+            out.append(rec)
+    parts = []
+    for h in out:
+        st = "not in stock" if h["stock_score"] is None else f"{h['stock_score']:+.1f} stock"
+        t = f"'{h['word']}' ({h['or_score']:+.1f} in OR lexicon, {st})"
+        if h["negated"]:
+            t += f" is negated by '{h['negator']}'"
+        parts.append(t)
+    if parts:
+        note = "; ".join(parts) + "."
+    elif score(text) != score(text, stock=True):
+        note = "Tuned and stock scores differ but no changed lexicon word was found; normalization rewrote the text."
+        if normalize(text) != text:
+            note += f" Normalized: \"{normalize(text)[:80]}\"."
+    else:
+        note = ""
+    return out, note
 
 
 def analyze_dict(text: str) -> dict:
@@ -219,6 +264,14 @@ def analyze_dict(text: str) -> dict:
     ents, issues = tag(toks, fixes)
     comp = score(text)
     stock_comp = score(text, stock=True)
+    hits, note = lexicon_hits(text)
+    lab = label_of(comp)
+    if not issues:
+        ovi = lab
+    elif lab == "neutral":
+        ovi = "issue_only"
+    else:
+        ovi = f"{lab}_with_issue"
     return {
         "analyzer_version": ANALYZER_VERSION,
         "nltk_version": nltk.__version__,
@@ -235,7 +288,10 @@ def analyze_dict(text: str) -> dict:
         "keywords": [{"term": t, "count": c} for t, c in Counter(content).most_common(12)],
         "entities": ents,
         "issues": issues,
-        "lexicon_hits": lexicon_hits(toks),
+        "lexicon_hits": hits,
+        "lexicon_note": note,
+        "issue_alert": bool(issues),
+        "overall_vs_issue": ovi,
         "corrections": [{"from": k, "to": v} for k, v in fixes.items()],
     }
 

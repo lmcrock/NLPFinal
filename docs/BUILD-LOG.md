@@ -125,3 +125,26 @@ What to change (recommendations to the orchestrator; agent/skill edits not made 
   - The gold set was labeled by the same session that wrote the templates and the lexicon (κ 0.969 with template intent). A second human annotator is needed for a credible κ.
   - Fictional manufacturer names were not web-checked against real companies.
   - The Netlify deploy itself was not run from this sandbox.
+
+
+## Round 3: post-deployment QA pass (2026-12-01)
+
+The user manually tested https://or-insight.netlify.app/ and reported 9 observations. The main Claude Code session coordinated; specialists ran as **native subagents**.
+
+| Agent | Performed | Changes |
+|---|---|---|
+| Main session | Reproduced issues; Resources-page wording; link check; rebuild + tests + smoke; docs | Found causes: `please` = +1.3 and `alarming` = −0.5 in stock VADER; `lexicon_hits` scanned MWE-merged tokens (`did_not_fire`, `wet_pack`), hiding `fire`/`wet`; `!!!` split into a lone `!` sentence |
+| Lex · nltk-expert | NLTK fixes | Lexicon: clog/clogs/clogged/clogging, alarming/alarmed/alarms −1.8, please 0.0. `lexicon_hits` now scans VADER-style words and marks negation; new `lexicon_note`; punctuation-only sentences merged; new `issue_alert` / `overall_vs_issue`; analyzer 1.1.0; 6 regression tests |
+| Tessa · spacy-expert | spaCy patterns | INSTRUMENT `arthroscopic_shaver` (arthroscopic shaver, shaver, handpiece, blade), SUPPLY `suction_tubing`, ISSUE `clog` (lemma + forms, "blocked"), exported to the live gazetteer; 4 regression tests. spaCy sentences are not displayed, so no "!" issue there |
+| Juno · frontend-engineer | UI | "⚠ Reported issues" callout and "Overall tone is positive, but an equipment/supply issue was reported" note in the live panel; "positive tone · issue reported" badge in the explorer; lexicon note shown |
+
+**Verification (main session):** full rebuild OK; 67 pytest passed; Playwright smoke 27/27 with routed CDN assets (after the main session fixed a `lexHits` use-before-declaration bug in Juno's app.js change that blocked live results; a new smoke check asserts the issue callout). Build and live share `live_analyzer.py` (parity tests pass) and the spaCy-exported gazetteer.
+
+**Metrics after round 3** (159 synthetic, LLM-labeled comments): stock VADER 0.553 / 0.557; tuned 0.761 / 0.733 (was 0.730 / 0.697). The new entries came from manual testing, not from the labels, but were added after the evaluation existed: in-sample.
+
+**Known limitations kept:**
+- Live issue callouts list all entities in the comment as "related"; the live analyzer does not link an issue to a specific entity (only build-time spaCy dependency pairs do).
+- The live tagger cannot check part of speech ("pan the camera").
+- `fire` is +0.8 by design ("stapler fired" = worked), so "did not fire" is negative, correctly explained by the lexicon note.
+- No human labels, no real MAUDE comments.
+- External Resources links could not be re-fetched from the sandbox; all were read earlier by the research agents and cited in `knowledge/`.

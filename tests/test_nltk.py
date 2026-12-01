@@ -73,3 +73,42 @@ def test_terms_and_collocations(site_data):
     assert all(c["count"] >= 3 for c in colls)  # frequency filter applied before PMI/LR
     assert {c["measure"] for c in colls} == {"likelihood_ratio", "pmi"}
     assert {c["n"] for c in colls} == {2, 3}
+
+
+def test_clog_words_negative(analyzer):
+    for w, v in [("clog", -1.5), ("clogs", -1.8), ("clogged", -2.0), ("clogging", -2.0)]:
+        assert analyzer._state["tuned"].lexicon[w] == v
+    assert analyzer.score("The suction tubing clogged.") < -0.05
+
+
+def test_insufflator_alarming_is_negative(analyzer):
+    t = "Insufflator kept alarming AGAIN!!! Please look into this."
+    assert analyzer.score(t) < -0.05
+    assert analyzer.analyze_dict(t)["label"] == "negative"
+
+
+def test_lexicon_hits_inside_mwe_with_negation_note(analyzer):
+    d = analyzer.analyze_dict("Circular stapler did not fire.")
+    hit = next(h for h in d["lexicon_hits"] if h["word"] == "fire")
+    assert hit["negated"] and hit["or_score"] == 0.8
+    assert "'fire'" in d["lexicon_note"] and "negated by 'not'" in d["lexicon_note"]
+    w = analyzer.analyze_dict("The tray came up as a wet pack")
+    assert any(h["word"] == "wet" for h in w["lexicon_hits"])
+
+
+def test_lexicon_note_empty_when_scores_match(analyzer):
+    d = analyzer.analyze_dict("The tray arrived.")
+    assert d["lexicon_hits"] == [] and d["lexicon_note"] == ""
+
+
+def test_sentences_merge_punctuation_only(analyzer):
+    texts = [s["text"] for s in analyzer.sentences("Insufflator kept alarming!!! Please look into this.")]
+    assert all(any(c.isalnum() for c in t) for t in texts)
+    assert texts[0].endswith("!!!")
+
+
+def test_issue_alert_and_overall_vs_issue(analyzer):
+    d = analyzer.analyze_dict("Great stapler but it did not fire.")
+    assert d["issue_alert"] is True and d["overall_vs_issue"].endswith("_with_issue") or d["overall_vs_issue"] == "issue_only"
+    c = analyzer.analyze_dict("Lovely gown, very comfortable.")
+    assert c["issue_alert"] is False and c["overall_vs_issue"] == c["label"]

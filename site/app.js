@@ -246,6 +246,7 @@ function commentCard(c) {
   const meta = el("div", { class: "meta" },
     el("span", { class: "badge synthetic", text: c.is_synthetic ? "Synthetic" : "MAUDE" }),
     el("span", { class: `badge ${LABEL_CLASS[c.label]}`, text: `${c.label} ${fmt(c.compound)}` }),
+    c.label === "positive" && c.issues.length ? el("span", { class: "badge warn", text: "⚠ positive tone · issue reported" }) : "",
     el("span", { class: "badge", text: pretty(c.category) }),
     c.role ? el("span", { class: "badge", text: pretty(c.role) }) : "",
     c.service_line ? el("span", { class: "badge", text: pretty(c.service_line) }) : "",
@@ -365,11 +366,22 @@ function renderLive(r) {
   table(sentT, ["Sentence", "Compound", "Label"], r.sentences.map((s) => [s.text, fmt(s.compound), s.label]), [1]);
   const entT = el("div", { class: "table-scroll" });
   table(entT, ["Text", "Label", "Canonical id", "Match"], r.entities.map((e) => [e.text, e.label, e.id, e.fuzzy ? "fuzzy (edit distance ≤ 2)" : "gazetteer"]));
+  const lexHits = r.lexicon_hits || [];
   const lexT = el("div", { class: "table-scroll" });
-  table(lexT, ["Word", "OR lexicon", "Stock VADER"], r.lexicon_hits.map((h) => [h.word, h.or_score, h.stock_score ?? "not in stock lexicon"]), [1, 2]);
+  table(lexT, ["Word", "OR lexicon", "Stock VADER"], lexHits.map((h) => [h.negated ? `${h.word} (negated${h.negator ? ` by “${h.negator}”` : ""})` : h.word, h.or_score, h.stock_score ?? "not in stock lexicon"]), [1, 2]);
+  const names = (r.entities || []).map((e) => e.id ? pretty(e.id) : e.text);
+  const related = (i) => (i.entities && i.entities.length ? i.entities.map((e) => (typeof e === "string" ? pretty(e) : pretty(e.id || e.text))) : [...new Set(names)]);
+  const alert = r.issue_alert || r.issues.length
+    ? el("div", { class: "issue-callout", id: "live-issues", role: "group", "aria-label": "Reported issues" },
+        el("strong", { text: "⚠ Reported issues" }),
+        r.overall_vs_issue === "positive_with_issue" ? el("p", { id: "live-mixed-note", text: "Overall tone is positive, but an equipment/supply issue was reported." }) : "",
+        el("ul", {}, r.issues.map((i) => el("li", { text: `${pretty(i.id)}: “${i.text}”${related(i).length ? ` (related: ${related(i).join(", ")})` : ""}` }))))
+    : "";
+  const lexNote = r.lexicon_note ? el("p", { class: "small muted", id: "live-lexicon-note", text: r.lexicon_note }) : "";
   out.replaceChildren(
     el("span", { class: "mode-tag live", text: "Live · NLTK in Pyodide" }),
     head,
+    alert,
     el("h4", { text: "Sentences (sent_tokenize + VADER)" }), sentT,
     el("h4", { text: "Entities (spaCy-exported gazetteer + NLTK MWETokenizer — no spaCy in the browser)" }),
     r.entities.length ? entT : el("p", { class: "small muted", text: "No gazetteer items found." }),
@@ -377,7 +389,7 @@ function renderLive(r) {
     el("p", {}, r.issues.length ? r.issues.map((i) => el("span", { class: "badge neg", text: `${pretty(i.id)}: “${i.text}”` })).flatMap((b) => [b, " "]) : el("span", { class: "small muted", text: "None found." })),
     el("h4", { text: "Keywords (stopwords removed, negations kept)" }),
     el("div", { class: "token-list" }, r.keywords.map((k) => el("span", { text: `${k.term} ×${k.count}` }))),
-    el("h4", { text: "OR lexicon words" }), r.lexicon_hits.length ? lexT : el("p", { class: "small muted", text: "No OR-lexicon words in this text." }),
+    el("h4", { text: "OR lexicon words" }), lexHits.length ? lexT : (r.lexicon_note ? "" : el("p", { class: "small muted", text: "No OR-lexicon words in this text." })), lexNote,
     el("details", {}, el("summary", { text: `All ${r.n_tokens} tokens (normalized: ${r.normalized})` }), el("div", { class: "token-list" }, r.tokens.map((t) => el("span", { text: t })))),
   );
   out.hidden = false;

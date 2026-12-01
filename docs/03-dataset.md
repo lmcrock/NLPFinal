@@ -30,6 +30,12 @@
   - Without API key: **240 requests/min and 1,000 requests/day per IP**
   - With a free API key: 240 requests/min and **120,000 requests/day per key**
   - For large pulls, use the **bulk JSON downloads** at https://open.fda.gov/data/downloads/ instead of paging.
+- **Update 2026-12-01** (see `knowledge/data-engineer/`):
+  - openFDA's authentication page now says "An API key is required to make calls to the openFDA API". **Get a free key and treat it as required.**
+  - `product_problems` has **no `.exact`** variant in the field spec. In the smoke test, try `count=product_problems` both with and without `.exact`.
+  - The documented date-range form is `[2004-01-01+TO+2005-01-01]`. The `YYYYMMDD` form used below is unverified; prefer the documented form.
+  - FDA leaves **age, sex, weight, race and ethnicity** in MAUDE reports, so our own PHI screen and dropping the `patient` array are both required.
+  - Never keep the 510(k) `contact` field (a person's name). Don't use GMDN terms from UDI data (they need a GMDN Agency licence).
 - **Heads-up:** FDA has said MAUDE data is moving into its **Adverse Event Monitoring System (AEMS)** during 2026. The openFDA endpoint is the stable interface to code against, but check the FDA MAUDE page if anything stops working.
 
 ### Useful fields
@@ -47,13 +53,13 @@
 
 ```text
 # Surgical staplers, malfunction reports, 2024–2025, 100 at a time
-https://api.fda.gov/device/event.json?search=device.generic_name:"stapler"+AND+event_type:"Malfunction"+AND+date_received:[20240101+TO+20251231]&limit=100
+https://api.fda.gov/device/event.json?search=device.generic_name:"stapler"+AND+event_type:"Malfunction"+AND+date_received:[2024-01-01+TO+2025-12-31]&limit=100
 
 # Top manufacturers for a device type (count endpoint, no narratives)
 https://api.fda.gov/device/event.json?search=device.generic_name:"stapler"&count=device.manufacturer_d_name.exact
 
 # FDA's own problem codes for a device type
-https://api.fda.gov/device/event.json?search=device.generic_name:"trocar"&count=product_problems.exact
+https://api.fda.gov/device/event.json?search=device.generic_name:"trocar"&count=product_problems
 ```
 
 Suggested device keyword list for pulling surgical items: `stapler`, `trocar`, `electrosurgical`, `clip applier`, `scissors`, `forceps`, `retractor`, `suture`, `surgical drape`, `surgical gown`, `insufflator`, `electrosurgical generator`, `surgical light`, `operating table`, `tourniquet`, `suction`. To get product codes, use `device/classification` with `medical_specialty_description:"General, Plastic Surgery"` (and other surgical specialties) rather than hard-coding them.

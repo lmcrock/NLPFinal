@@ -127,6 +127,51 @@ def issue_scores(records: list[dict], sp: dict[str, dict]) -> dict:
                     "issue words the template did not intend (e.g. 'delay' in an extra sentence)."}
 
 
+SECOND = ROOT / "data" / "gold" / "second_annotator.jsonl"
+LEXICON = ROOT / "data" / "lexicon" / "or_lexicon.json"
+# Entries edited after reading gold disagreements (docs/BUILD-LOG.md "Fix loops"). `stopped` is the
+# confirmed post-hoc one; the broader set also reverts the other scoring-direction fixes.
+POSTHOC_NARROW = ["stopped"]
+POSTHOC_BROAD = ["stopped", "work", "lock", "stick", "seat", "lower"]
+
+
+def second_annotator(gold: list[dict]) -> dict | None:
+    """Cohen's kappa between the first labels and the second LLM annotator (NOT human annotators)."""
+    if not SECOND.exists():
+        return None
+    first = {g["id"]: g["sentiment"] for g in gold}
+    sec = [json.loads(l) for l in SECOND.read_text(encoding="utf-8").splitlines() if l.strip()]
+    sec = [x for x in sec if x["id"] in first]
+    a, b = [first[x["id"]] for x in sec], [x["sentiment"] for x in sec]
+    return {"n": len(sec), "kappa": cohen_kappa(a, b), "agreement": _r(sum(x == y for x, y in zip(a, b)) / len(sec)) if sec else 0.0,
+            "confusion_first_vs_second": {g: {p: sum(1 for x, y in zip(a, b) if x == g and y == p) for p in CLASSES} for g in CLASSES},
+            "note": "Agreement between two LLM agents (Harper/Opus first pass; Vera/Sonnet blind second pass on a "
+                    "random subset, text only). Not human inter-annotator agreement; same model family, shared biases."}
+
+
+def leakage_ablation(gold: list[dict], by_id: dict[str, dict]) -> dict:
+    """Tuned-VADER metrics with and without lexicon entries edited after seeing gold disagreements."""
+    import sys
+    sys.path.insert(0, str(ROOT / "site" / "py"))
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import live_analyzer as la
+    lex = json.loads(LEXICON.read_text(encoding="utf-8"))
+    gs = [g["sentiment"] for g in gold]
+    gaz = (ROOT / "data" / "patterns" / "or_gazetteer.json").read_text(encoding="utf-8")
+    out = {}
+    try:
+        for name, drop in (("full_lexicon", []), ("without_stopped", POSTHOC_NARROW), ("without_all_posthoc_fixes", POSTHOC_BROAD)):
+            la.configure({k: v for k, v in lex.items() if k not in drop}, gaz)
+            pred = [_label(la.score(by_id[g["id"]]["text_raw"])) for g in gold]
+            r = classification_report(gs, pred)
+            out[name] = {"removed": drop, "n": r["n"], "accuracy": r["accuracy"], "macro_f1": r["macro_f1"]}
+    finally:
+        la.configure(lex, gaz)
+    out["note"] = ("Leakage ablation on the team gold set: the lexicon was also tuned by the same agent that wrote the "
+                   "templates, so even the full-vs-ablated gap understates optimism; treat tuned numbers as in-sample.")
+    return out
+
+
 def load_gold() -> list[dict]:
     if not GOLD.exists():
         return []
@@ -171,6 +216,8 @@ def run(records: list[dict], nl: dict[str, dict], sp: dict[str, dict]) -> dict:
             "note": "Cohen's kappa between team sentiment labels and the generator's template_polarity-derived labels "
                     "(mixed -> neutral). This is label-source agreement, not inter-annotator agreement.",
         }
+        out["kappa_second_annotator"] = second_annotator(gold)
+        out["leakage_ablation"] = leakage_ablation(gold, by_id)
         out["disagreements_team_vs_tuned"] = [
             {"id": g["id"], "text": sp[g["id"]]["text"], "gold": a, "tuned": b, "stock": c}
             for g, a, b, c in zip(gold, gs, tuned, stock) if a != b

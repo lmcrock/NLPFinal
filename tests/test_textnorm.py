@@ -34,3 +34,10 @@ def test_mixed_case_untouched():
 def test_boilerplate():
     text, n = strip_boilerplate("IT WAS REPORTED THAT the stapler jammed. The device was not returned for evaluation.")
     assert n == 2 and text.lower().startswith("the stapler jammed")
+
+
+def test_caps_or_conjunction_vs_room():
+    from textnorm import normalize
+    assert "operating_room" not in normalize("STAPLER DID NOT FIRE OR JAMMED DURING CASE")
+    assert "operating_room" in normalize("STAPLER DELAY IN THE OR TODAY")
+    assert "or_room_4" in normalize("STAPLER DELAY IN OR 4 TODAY")

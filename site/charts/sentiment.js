@@ -11,9 +11,9 @@ export function renderSentiment(canvas, tableEl, groups) {
     data: {
       labels,
       datasets: [
-        { label: "Negative", data: share("negative"), backgroundColor: p.neg },
-        { label: "Neutral", data: share("neutral"), backgroundColor: p.neu },
-        { label: "Positive", data: share("positive"), backgroundColor: p.pos },
+        { label: "Negative", data: share("negative"), backgroundColor: p.neg, borderColor: p.surface, borderWidth: 1 },
+        { label: "Neutral", data: share("neutral"), backgroundColor: p.neu, borderColor: p.surface, borderWidth: 1 },
+        { label: "Positive", data: share("positive"), backgroundColor: p.pos, borderColor: p.surface, borderWidth: 1 },
       ],
     },
     options: {

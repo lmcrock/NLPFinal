@@ -18,6 +18,8 @@ export function renderEntities(canvas, tableEl, rows, { onSelect, limit = 15 } =
         data: shown.map((r) => Number(r.mean.toFixed(3))),
         backgroundColor: shown.map((r) => sentimentColor(r.mean, p)),
         borderRadius: 3,
+        borderColor: p.text,
+        borderWidth: shown.map((r) => (Math.abs(r.mean) < 0.05 ? 1.5 : 0)),
       }],
     },
     options: hbarOptions({

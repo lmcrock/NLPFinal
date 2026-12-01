@@ -35,6 +35,7 @@ REDACTION_RE = re.compile(r"\(b\)\s?\(\d\)", re.IGNORECASE)
 _WS_RE = re.compile(r"\s+")
 _OR_ROOM_RE = re.compile(r"\bOR[ -]?(\d{1,2})\b")
 _OR_RE = re.compile(r"\bOR\b")  # uppercase only, on purpose: "or" stays a conjunction
+_OR_CAPS_ROOM_RE = re.compile(r"\b((?:IN|THE|TO|FROM|INTO)\s+)OR\b")
 _SIZE_RE = re.compile(r"\b(\d)-0\b")          # 3-0 suture -> size_3_0
 _HASH_SIZE_RE = re.compile(r"#\s?(\d{1,2})\b")  # #10 blade -> no_10 blade
 
@@ -122,7 +123,11 @@ def normalize(text: str) -> str:
     """
     text = clean(text)
     text = _OR_ROOM_RE.sub(r"or_room_\1", text)
-    text = _OR_RE.sub("operating_room", text)
+    if is_mostly_upper(text):
+        # ALL CAPS: "OR" is usually the conjunction; treat as room only after a preposition/article.
+        text = _OR_CAPS_ROOM_RE.sub(r"\1operating_room", text)
+    else:
+        text = _OR_RE.sub("operating_room", text)
     for rx, repl in _ABBREV_RES:
         text = rx.sub(repl, text)
     text = _SIZE_RE.sub(r"size_\1_0", text)

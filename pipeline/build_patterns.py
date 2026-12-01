@@ -40,7 +40,7 @@ ITEMS: list[dict] = [
     {"id": "mayo_scissors", "label": "INSTRUMENT", "name": "Mayo scissors",
      "variants": ["mayo scissors", "mayo scissor", "mayos"]},
     {"id": "kelly_clamp", "label": "INSTRUMENT", "name": "Kelly clamp",
-     "variants": ["kelly clamp", "kelly clamps", "kelley clamp", "kelly hemostat", "kelly hemostats", "kellys", "kelly"]},
+     "variants": ["kelly clamp", "kelly clamps", "kelley clamp", "kelly hemostat", "kelly hemostats", "kellys"]},
     {"id": "hemostat", "label": "INSTRUMENT", "name": "Hemostat",
      "variants": ["hemostat", "hemostats", "mosquito clamp", "mosquito clamps"]},
     {"id": "allis_clamp", "label": "INSTRUMENT", "name": "Allis clamp",
@@ -151,6 +151,12 @@ MANUFACTURERS: list[dict] = [
 ]
 FICTIONAL_MANUFACTURER_NAMES = [m["name"] for m in MANUFACTURERS]
 
+# Single-word variants that are also common verbs ("pan the camera"): the
+# ruler runs after the tagger, so gate them on POS=NOUN. Bare "kelly" is
+# deliberately NOT a variant: "Dr. Kelly" / "Nurse Kelly" would become an
+# INSTRUMENT (verified with en_core_web_sm 3.8.0).
+NOUN_ONLY = {"pan"}
+
 # Issues: canonical id -> surface forms (inflections listed explicitly because
 # lemmas follow predicted POS: "jammed" tagged ADJ keeps lemma "jammed").
 ISSUES: list[dict] = [
@@ -213,6 +219,8 @@ def entity_patterns() -> list[dict]:
             if toks[:1] == ["or"]:
                 # "OR table": only the uppercase room abbreviation, never the conjunction.
                 pattern = [{"ORTH": {"IN": ["OR", "Or"]}}] + [{"LOWER": t} for t in toks[1:]]
+            elif v in NOUN_ONLY:
+                pattern = [{"LOWER": toks[0], "POS": "NOUN"}]
             else:
                 pattern = [{"LOWER": t} for t in toks]
             pats.append({"label": item["label"], "pattern": pattern, "id": item["id"]})

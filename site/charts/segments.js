@@ -9,8 +9,8 @@ export function renderSegments(canvas, tableEl, rows, dimLabel) {
   draw(canvas, {
     type: "bar",
     data: {
-      labels: rows.map((r) => `${pretty(r.key)} (n=${r.n})`),
-      datasets: [{ label: "Mean compound", data: rows.map((r) => +r.mean.toFixed(3)), backgroundColor: rows.map((r) => sentimentColor(r.mean, p)), borderRadius: 3 }],
+      labels: rows.map((r) => `${pretty(r.key)} (n=${r.n}${r.n < 3 ? ", low n" : ""})`),
+      datasets: [{ label: "Mean compound", data: rows.map((r) => +r.mean.toFixed(3)), backgroundColor: rows.map((r) => sentimentColor(r.mean, p)), borderRadius: 3, borderColor: p.text, borderWidth: rows.map((r) => (Math.abs(r.mean) < 0.05 ? 1.5 : 0)) }],
     },
     options: hbarOptions({
       xTitle: "Mean VADER compound", min: -1, max: 1,

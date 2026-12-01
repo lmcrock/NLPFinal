@@ -201,12 +201,11 @@
 {"id": "headlight", "label": "EQUIPMENT", "pattern": [{"LOWER": "headlights"}]}
 {"id": "hemostat", "label": "INSTRUMENT", "pattern": [{"LOWER": "hemostat"}]}
 {"id": "hemostat", "label": "INSTRUMENT", "pattern": [{"LOWER": "hemostats"}]}
-{"id": "instrument_tray", "label": "EQUIPMENT", "pattern": [{"LOWER": "pan"}]}
+{"id": "instrument_tray", "label": "EQUIPMENT", "pattern": [{"LOWER": "pan", "POS": "NOUN"}]}
 {"id": "instrument_tray", "label": "EQUIPMENT", "pattern": [{"LOWER": "tray"}]}
 {"id": "instrument_tray", "label": "EQUIPMENT", "pattern": [{"LOWER": "trays"}]}
 {"id": "insufflator", "label": "EQUIPMENT", "pattern": [{"LOWER": "insufflator"}]}
 {"id": "insufflator", "label": "EQUIPMENT", "pattern": [{"LOWER": "insufflators"}]}
-{"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kelly"}]}
 {"id": "kelly_clamp", "label": "INSTRUMENT", "pattern": [{"LOWER": "kellys"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "grasper"}]}
 {"id": "lap_grasper", "label": "INSTRUMENT", "pattern": [{"LOWER": "graspers"}]}

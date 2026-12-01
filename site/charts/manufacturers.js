@@ -7,7 +7,7 @@ export function renderManufacturers(canvas, tableEl, rows) {
   draw(canvas, {
     type: "bar",
     data: {
-      labels: rows.map((r) => `${r.name} (n=${r.n})`),
+      labels: rows.map((r) => `${r.name} (n=${r.n}${r.n < 3 ? ", low n" : ""})`),
       datasets: [{ label: "Share of comments labeled negative", data: rows.map((r) => +(100 * r.share_negative).toFixed(1)), backgroundColor: p.syn, borderRadius: 3 }],
     },
     options: hbarOptions({

@@ -45,6 +45,18 @@ def test_near_miss_negative(nlp):
     assert not any(e.label_ in spacy_stage.CUSTOM for e in doc.ents)
 
 
+@pytest.mark.parametrize("text", ["Dr. Kelly said the clamp was loose.", "We had to pan the camera left."])
+def test_name_and_verb_near_miss(nlp, text):
+    # a surname is not a Kelly clamp; the verb "pan" is not an instrument pan
+    doc = nlp(text)
+    assert not any(e.ent_id_ in ("kelly_clamp", "instrument_tray") for e in doc.ents)
+
+
+def test_noun_pan_and_kellys_positive(nlp):
+    assert ("pan", "EQUIPMENT", "instrument_tray") in ents(nlp("The pan was wet."))
+    assert ("Kellys", "INSTRUMENT", "kelly_clamp") in ents(nlp("The Kellys were loose."))
+
+
 def test_issue_matcher_lemma_and_forms(nlp, matcher):
     doc = nlp("The stapler jammed, then kept misfiring and the gown was torn.")
     ids = {nlp.vocab.strings[m] for m, _, _ in matcher(doc)}

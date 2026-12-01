@@ -100,6 +100,7 @@
         </article>
         <article class="card" aria-labelledby="c-makers-t">
           <div class="chart-head"><h3 id="c-makers-t">Manufacturers (fictional) — share of negative comments</h3></div>
+          <p class="small"><span class="badge synthetic">Synthetic data only</span> Fictional manufacturers (Synthetic Mfr A–H); not real companies.</p>
           <p class="sub">Share of each fictional manufacturer's comments that VADER labels negative. Synthetic data: this pattern was built into the generator for the demo and says nothing about real companies.</p>
           <div class="chart-box"><canvas id="chart-makers" role="img" aria-label="Manufacturer chart"></canvas></div>
           <details class="data-table"><summary>Show data table</summary><div class="table-scroll" id="t-makers"></div></details>
@@ -167,6 +168,7 @@
         <span class="mode-tag build">Build-time · evaluation</span>
         <h2 id="eval-title" style="margin-top:.5rem">Evaluation</h2>
         <p class="sub" id="eval-sub"></p>
+        <p class="small muted"><strong>Note:</strong> labels here are derived from the synthetic generator templates, not human-annotated gold labels, so scores show pipeline consistency, not real-world accuracy.</p>
         <div class="grid cols-2">
           <div>
             <h3>VADER stock vs. VADER + OR lexicon</h3>

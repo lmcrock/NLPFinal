@@ -41,7 +41,7 @@ skill("nltk-text-processing", "NLTK tokenization & stopwords",
   - NLTK **3.9.4** everywhere (matches Pyodide). Data packages: `punkt_tab`, `stopwords`, `vader_lexicon` (not `punkt`).
   - Pipeline: `normalize()` (skill `text-normalization`) → `word_tokenize` → lowercase → abbreviation map → `MWETokenizer` built from `or_gazetteer.json` (separator `_`).
   - Sentences: `sent_tokenize` for per-sentence VADER.
-  - Stopwords = `stopwords.words("english")` **minus** negations/intensifiers (`not, no, nor, never, n't forms, very, too, again, off, out, down`) **plus** domain stopwords (`case, patient, procedure, surgery, room, today, used, use, ...`) tuned from FreqDist.
+  - Stopwords = `stopwords.words("english")` **minus** negations/intensifiers (`not, no, nor, never, n't` and the full n't forms, `very, too, again, off, out, down`); note `word_tokenize` makes "didn't" → `did` + `n't` **plus** domain stopwords (`case, patient, procedure, surgery, room, today, used, use, ...`) tuned from FreqDist.
   - Never remove stopwords before VADER.
   - Fuzzy match misspelled items with `nltk.edit_distance` (≤ 2 for tokens ≥ 6 chars) against gazetteer keys.
   - The same functions must run unchanged in Pyodide (`site/py/live_analyzer.py`): no file-system assumptions beyond `nltk.data.path`.
@@ -301,6 +301,7 @@ skill("netlify-build-config", "Netlify build configuration",
   - Netlify Functions support JS/TS and Go only — **no Python at request time**. No Functions needed for the MVP.
   - Build must finish well under the 15-min default limit (community-reported); target < 5 min; no openFDA calls during build.
   - Headers: `Cache-Control` short for `/data/*`, long + immutable only for versioned assets.
+  - After `nltk.downloader`, assert data exists with `nltk.data.find(...)` (the downloader does not fail the build on errors).
   - Verify with `netlify build` locally when possible, then Deploy Preview; production deploy only from `main`.
 
   ## References

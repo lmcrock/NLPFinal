@@ -69,20 +69,21 @@ def tokens(text):
 
 ## 2. Stopwords: customize, don't just apply
 
-The stock English list (`stopwords.words("english")`, about 198 words) **removes negations** such as `not`, `no`, `nor`, `don't` and `wasn't`. That wrecks complaint analysis ("stapler did **not** fire").
+The stock English list (`stopwords.words("english")`; the NLTK book prints 127 words, newer data releases have more, so count it at build time) **removes negations** such as `not`, `no`, `nor`, `don't` and `wasn't`. That wrecks complaint analysis ("stapler did **not** fire").
 
 Recommended policy:
 
 ```python
 from nltk.corpus import stopwords
 BASE = set(stopwords.words("english"))
-KEEP = {"not", "no", "nor", "never", "don't", "didn't", "doesn't", "wasn't",
+KEEP = {"not", "no", "nor", "never", "n't", "don't", "didn't", "doesn't", "wasn't",
         "weren't", "won't", "isn't", "aren't", "couldn't", "very", "too", "again", "off", "out", "down"}
 DOMAIN_STOP = {"case", "patient", "procedure", "surgery", "room", "today", "used", "use",
                "would", "could", "also", "one"}           # tune from FreqDist output
 STOP = (BASE - KEEP) | DOMAIN_STOP
 ```
 
+- `word_tokenize` splits "didn't" into `did` + `n't`, so the full forms in the list never match tokens. Keep `n't` explicitly (it is in `KEEP` above).
 - Use `STOP` for **frequency and collocation** views.
 - **Never** remove stopwords before VADER. VADER needs negations, intensifiers ("very", "extremely") and punctuation ("!!!") in the raw text.
 

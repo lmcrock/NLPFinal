@@ -148,6 +148,7 @@ self.onmessage = async (e) => {
 [build]
   command = """
     python -m nltk.downloader -d site/nltk_data punkt_tab stopwords vader_lexicon &&
+    python -c "import nltk; nltk.data.path.insert(0,'site/nltk_data'); [nltk.data.find(r) for r in ('tokenizers/punkt_tab','corpora/stopwords','sentiment/vader_lexicon.zip')]" &&
     (cd site && python -m zipfile -c nltk_data.zip nltk_data) &&
     python pipeline/build_site_data.py
   """
@@ -173,6 +174,7 @@ en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_
 (As of this research PyPI already has NLTK 3.10.x, but Pyodide ships 3.9.4. Pin the build to the Pyodide version, or re-check the Pyodide package list and move both together.)
 
 Notes:
+- The `nltk.data.find` line is there because the NLTK command-line downloader does not exit with an error when a download fails (`knowledge/nltk-expert/06-data-downloads.md`). Without it, a build could pass with data missing.
 - The model is installed from its pinned wheel URL in `requirements.txt` (spaCy's docs recommend this over `spacy download` for automated builds; URL verified 2026-12-01).
 - `zip` is not listed in Netlify's build software, so the command uses `python -m zipfile -c`, which always works.
 - Test locally with the Netlify CLI (`netlify build`, then `netlify dev` or `netlify deploy --dir=site`).

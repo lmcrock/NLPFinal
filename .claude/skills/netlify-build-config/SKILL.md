@@ -16,6 +16,7 @@ metadata:
 - Netlify Functions support JS/TS and Go only — **no Python at request time**. No Functions needed for the MVP.
 - Build must finish well under the 15-min default limit (community-reported); target < 5 min; no openFDA calls during build.
 - Headers: `Cache-Control` short for `/data/*`, long + immutable only for versioned assets.
+- After `nltk.downloader`, assert data exists with `nltk.data.find(...)` (the downloader does not fail the build on errors).
 - Verify with `netlify build` locally when possible, then Deploy Preview; production deploy only from `main`.
 
 ## References

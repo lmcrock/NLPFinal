@@ -14,7 +14,7 @@ metadata:
 - NLTK **3.9.4** everywhere (matches Pyodide). Data packages: `punkt_tab`, `stopwords`, `vader_lexicon` (not `punkt`).
 - Pipeline: `normalize()` (skill `text-normalization`) → `word_tokenize` → lowercase → abbreviation map → `MWETokenizer` built from `or_gazetteer.json` (separator `_`).
 - Sentences: `sent_tokenize` for per-sentence VADER.
-- Stopwords = `stopwords.words("english")` **minus** negations/intensifiers (`not, no, nor, never, n't forms, very, too, again, off, out, down`) **plus** domain stopwords (`case, patient, procedure, surgery, room, today, used, use, ...`) tuned from FreqDist.
+- Stopwords = `stopwords.words("english")` **minus** negations/intensifiers (`not, no, nor, never, n't` and the full n't forms, `very, too, again, off, out, down`); note `word_tokenize` makes "didn't" → `did` + `n't` **plus** domain stopwords (`case, patient, procedure, surgery, room, today, used, use, ...`) tuned from FreqDist.
 - Never remove stopwords before VADER.
 - Fuzzy match misspelled items with `nltk.edit_distance` (≤ 2 for tokens ≥ 6 chars) against gazetteer keys.
 - The same functions must run unchanged in Pyodide (`site/py/live_analyzer.py`): no file-system assumptions beyond `nltk.data.path`.
